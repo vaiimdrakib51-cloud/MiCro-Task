@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -437,7 +438,14 @@
         }
         .video-icon.spin-img-box img { object-fit: contain; }
         .video-icon.movie-img-box { background: #000; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
-        .video-icon.typing-img-box { background: #000; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
+
+        /* Cash BD Green Icon Box */
+        .video-icon.cashbd-box { 
+            background: linear-gradient(135deg, #179b43 0%, #0a6829 100%); 
+            box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35); 
+            border: 1.5px solid #86efac;
+            font-size: 22px;
+        }
 
         .video-card-3d span { 
             font-size: 11.5px; 
@@ -1074,12 +1082,12 @@
                             <span>Movie</span>
                         </div>
 
-                        <!-- 7. Typing -->
-                        <div class="video-card-3d" onclick="handleSecureNav('typing-tasks.html')">
-                            <div class="video-icon typing-img-box">
-                                <img src="https://i.ibb.co.com/cK16XNwK/images-2-7.jpg" alt="Typing">
+                        <!-- 7. Cash BD -->
+                        <div class="video-card-3d" onclick="handleSecureNav('cash-bd.html')">
+                            <div class="video-icon cashbd-box">
+                                <i class="fa-solid fa-bangladeshi-taka-sign"></i>
                             </div>
-                            <span>Typing</span>
+                            <span>Cash BD</span>
                         </div>
                     </div>
                 </div>
@@ -1161,7 +1169,7 @@
             <span class="verify-fee-pill">Fee: ৳50 BDT (~$0.42 USD)</span>
             
             <div class="verify-benefits-list">
-                <div><i class="fa-solid fa-circle-check"></i> Unlock all Video & Typing Tasks</div>
+                <div><i class="fa-solid fa-circle-check"></i> Unlock all Video & Cash BD Tasks</div>
                 <div><i class="fa-solid fa-circle-check"></i> Enable instant Cash Withdrawals</div>
                 <div><i class="fa-solid fa-circle-check"></i> ৳50 will be charged from Main Balance</div>
             </div>
@@ -1303,7 +1311,6 @@
             if (cachedUser && cachedUser.uid) {
                 currentUserDoc = cachedUser;
                 
-                // ব্লক চেক
                 if (cachedUser.isBlocked === true) {
                     document.getElementById('accountBlockedScreen').classList.add('active');
                 }
@@ -1345,7 +1352,6 @@
             }
         }
 
-        // 🌟 ব্যালেন্স ও Today Earn সুন্দরভাবে ডিসপ্লে করা
         function updateBalanceDisplay() {
             const balUSD = currentUserDoc ? Number(currentUserDoc.balanceUSD || 0) : 0;
             const bdtEquivalent = (balUSD * USD_TO_BDT).toFixed(2);
@@ -1407,7 +1413,6 @@
             window.location.href = destinationUrl;
         }
 
-        // ================= সর্বজনীন আয় রেকর্ড ও রিয়েলটাইম ক্যালকুলেশন =================
         window.recordUserEarning = function(amountUSD, earningType = 'task', title = 'Earning') {
             const user = auth.currentUser;
             if (!user) return;
@@ -1473,7 +1478,6 @@
             window.recordUserEarning(amountUSD, taskType, "Task Earn");
         };
 
-        // 🌟 সব উৎস থেকে লাইভ আয় সিঙ্ক
         function listenToLiveEarnings(userUid) {
             if (liveEarningsUnsub) {
                 liveEarningsUnsub();
@@ -1534,7 +1538,6 @@
                 }, err => console.log("Earnings listener error:", err));
         }
 
-        // ================= 🌟 ৫০ টাকা অ্যাকাউন্ট ভেরিফিকেশন =================
         function processAccountVerification() {
             const user = auth.currentUser;
             if (!user) {
@@ -1903,21 +1906,18 @@
             window.location.href = 'notifications.html';
         }
 
-        // ================= 🌟 ফায়ারবেস থেকে লাইভ ব্যালেন্স ও ব্লক সিঙ্ক =================
         auth.onAuthStateChanged(user => {
             if (user) {
                 db.collection("users").doc(user.uid).onSnapshot(doc => {
                     if (doc.exists) {
                         currentUserDoc = doc.data();
                         
-                        // 🛑 ১. ব্লক চেক: এডমিন ব্লক করলে তাৎক্ষণিক পুরো ড্যাশবোর্ড লক হবে
                         if (currentUserDoc.isBlocked === true) {
                             document.getElementById('accountBlockedScreen').classList.add('active');
                         } else {
                             document.getElementById('accountBlockedScreen').classList.remove('active');
                         }
 
-                        // 💰 ২. রিয়েল ব্যালেন্স সিঙ্ক (ক্যাশ আটকে থাকবে না)
                         const liveBalUSD = Number(currentUserDoc.balanceUSD || 0);
                         currentUserDoc.balanceUSD = liveBalUSD;
 
@@ -1927,7 +1927,6 @@
                         
                         const todayStr = getTodayString();
                         
-                        // নতুন দিন শুরু হলে রিসেট
                         if (currentUserDoc.lastEarnDate && !isDateToday(currentUserDoc.lastEarnDate)) {
                             currentUserDoc.todayEarnUSD = 0.00;
                             currentUserDoc.lastEarnDate = todayStr;
