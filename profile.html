@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#f3f3f3">
+    <title>Profile — MicroTask</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Firebase SDK (Compat Version) -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100dvh;
+            background: #e5e5e5;
+            color: #111111;
+            overflow: hidden;
+        }
+
+        .wallet-wrapper {
+            width: 100%;
+            height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .phone-frame {
+            width: 100%;
+            max-width: 440px;
+            height: 100dvh;
+            background-color: #f3f3f3;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            user-select: none;
+        }
+
+        @media (min-width: 500px) {
+            .wallet-wrapper {
+                padding: 20px;
+                background-color: #c9c9c9;
+            }
+            .phone-frame {
+                width: 380px;
+                height: 740px;
+                border-radius: 44px;
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12), inset 0 0 0 2px #ffffff;
+            }
+        }
+
+        /* Top Header */
+        .top-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: max(16px, env(safe-area-inset-top)) 18px 10px;
+            flex-shrink: 0;
+            background-color: #f3f3f3;
+        }
+
+        .circle-btn {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1.5px solid #dedede;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #181818;
+            font-size: 16px;
+            transition: transform 0.15s ease;
+        }
+        .circle-btn:active { transform: scale(0.93); }
+
+        .page-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: #141414;
+            letter-spacing: -0.2px;
+        }
+
+        .notif-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: #ef4444;
+            color: #fff;
+            font-size: 9px;
+            font-weight: 800;
+            min-width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #f3f3f3;
+            padding: 0 3px;
+        }
+
+        /* Scrollable Profile Content */
+        .profile-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 4px 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .profile-scroll::-webkit-scrollbar { width: 0; height: 0; }
+
+        /* Hero Card */
+        .profile-hero-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 18px 16px 16px;
+            border: 1.5px solid #e6e6e6;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .avatar-box {
+            position: relative;
+            width: 78px;
+            height: 78px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .avatar-circle {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            background-color: #4ab51c;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #eaeaea;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .camera-badge {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #141414;
+            color: #8ad91c;
+            border: 2px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+        }
+
+        /* Name + Blue Badge + 6-Digit UID */
+        .profile-name-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .profile-name {
+            font-size: 18px;
+            font-weight: 800;
+            color: #141414;
+            letter-spacing: -0.3px;
+        }
+
+        .verified-blue-badge {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            filter: drop-shadow(0 1px 3px rgba(24, 119, 242, 0.35));
+        }
+
+        .uid-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #eaeaea;
+            border: 1px solid #d8d8d8;
+            color: #141414;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+        .uid-chip:active {
+            transform: scale(0.95);
+            background: #141414;
+            color: #8ad91c;
+        }
+
+        .profile-email {
+            font-size: 12px;
+            color: #666666;
+            font-weight: 500;
+            margin-bottom: 12px;
+            word-break: break-all;
+        }
+
+        .verify-status-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+        .status-pill.verified {
+            background: #dcfce7;
+            color: #15803d;
+            border: 1px solid #86efac;
+        }
+        .status-pill.unverified {
+            background: #fee2e2;
+            color: #dc2626;
+            border: 1px solid #fca5a5;
+        }
+
+        .btn-verify-mini {
+            background: #141414;
+            color: #8ad91c;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+        .btn-verify-mini:active { transform: scale(0.95); }
+
+        /* 4-Box Financial Summary Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border: 1.5px solid #e6e6e6;
+            border-radius: 18px;
+            padding: 12px 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 600;
+            color: #666666;
+        }
+
+        .stat-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        .dot-lime { background: #36a818; }
+        .dot-orange { background: #e63900; }
+        .dot-magenta { background: #c900b8; }
+        .dot-dark { background: #141414; }
+
+        .stat-val {
+            font-family: 'Space Mono', monospace;
+            font-size: 18px;
+            font-weight: 700;
+            color: #111111;
+        }
+
+        .stat-sub {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: #15803d;
+        }
+
+        /* Account Details Card */
+        .section-card {
+            background: #ffffff;
+            border: 1.5px solid #e6e6e6;
+            border-radius: 20px;
+            padding: 14px 15px;
+        }
+
+        .section-heading {
+            font-size: 13px;
+            font-weight: 800;
+            color: #141414;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .detail-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #f1f1f1;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .detail-key {
+            color: #666666;
+            font-weight: 600;
+        }
+
+        .detail-val {
+            color: #141414;
+            font-weight: 700;
+            text-align: right;
+            max-width: 58%;
+            word-break: break-word;
+        }
+
+        .detail-val.mono {
+            font-family: 'Space Mono', monospace;
+            font-size: 11.5px;
+        }
+
+        /* Compact Centered Logout Button */
+        .logout-wrap {
+            display: flex;
+            justify-content: center;
+            padding-top: 2px;
+        }
+
+        .btn-logout-compact {
+            padding: 8px 20px;
+            border-radius: 999px;
+            border: 1.5px solid #fecaca;
+            background: #fee2e2;
+            color: #dc2626;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: transform 0.15s ease;
+        }
+        .btn-logout-compact:active { transform: scale(0.95); }
+
+        /* Bottom Navigation Bar */
+        .bottom-nav {
+            flex-shrink: 0;
+            height: calc(74px + env(safe-area-inset-bottom, 0px));
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            background-color: #eaeaea;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            align-items: center;
+        }
+
+        .nav-item {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 4px 2px;
+            color: #181818;
+            background-color: transparent;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.05;
+        }
+
+        .nav-item.active {
+            background-color: #141414;
+            color: #8ad91c;
+            border-top-left-radius: 18px;
+            border-top-right-radius: 18px;
+        }
+
+        /* 50 BDT VERIFICATION MODAL */
+        .verify-modal-overlay {
+            position: fixed; inset: 0; background: rgba(5, 11, 24, 0.85);
+            backdrop-filter: blur(8px); z-index: 2100; display: none; align-items: center; justify-content: center; padding: 18px;
+        }
+        .verify-modal-overlay.active { display: flex; }
+        .verify-modal-card {
+            background: linear-gradient(165deg, #0e1e3e 0%, #081226 100%);
+            border: 1.5px solid #00d2ff; border-radius: 26px; width: 100%; max-width: 330px;
+            padding: 24px 20px 20px; text-align: center; position: relative;
+            box-shadow: 0 20px 50px rgba(0, 180, 255, 0.25); color: #fff;
+        }
+        .verify-close-btn { position: absolute; top: 14px; right: 16px; background: rgba(255,255,255,0.08); border: none; width: 28px; height: 28px; border-radius: 50%; font-size: 14px; color: #94a3b8; cursor: pointer; }
+        .verify-badge-large { width: 62px; height: 62px; border-radius: 50%; background: linear-gradient(135deg, #00d2ff, #0066ff); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 12px; box-shadow: 0 0 25px rgba(0, 150, 255, 0.5); border: 2px solid rgba(255,255,255,0.4); }
+        .verify-modal-card h3 { font-size: 17px; font-weight: 800; color: #ffffff; margin-bottom: 4px; }
+        .verify-fee-pill { display: inline-block; background: rgba(0, 230, 118, 0.15); border: 1px solid #00e676; color: #00e676; font-size: 11px; font-weight: 800; padding: 3px 12px; border-radius: 20px; margin-bottom: 12px; }
+        .verify-benefits-list { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 10px 12px; margin-bottom: 16px; text-align: left; }
+        .verify-benefits-list div { font-size: 11px; color: #cbd5e1; margin-bottom: 6px; display: flex; align-items: center; gap: 7px; }
+        .verify-benefits-list div:last-child { margin-bottom: 0; }
+        .verify-benefits-list div i { color: #38bdf8; font-size: 11px; }
+        .btn-verify-now { width: 100%; padding: 12px; border-radius: 14px; border: none; background: linear-gradient(135deg, #00d2ff 0%, #0066ff 100%); color: #ffffff; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+        .btn-verify-later { width: 100%; padding: 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); background: transparent; color: #94a3b8; font-size: 11.5px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+
+        /* Logout Modal */
+        .logout-modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(5px); z-index: 2200; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .logout-modal-overlay.active { display: flex; }
+        .logout-modal-card { background: #ffffff; border-radius: 22px; width: 100%; max-width: 300px; padding: 22px 16px; text-align: center; }
+        .logout-icon-box { width: 48px; height: 48px; border-radius: 50%; background: #fee2e2; color: #ef4444; display: flex; align-items: center; justify-content: center; font-size: 20px; margin: 0 auto 10px; }
+        .logout-modal-card h3 { font-size: 15px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+        .logout-modal-card p { font-size: 11.5px; color: #64748b; margin-bottom: 16px; }
+        .logout-actions { display: flex; gap: 8px; }
+        .btn-cancel-logout { flex: 1; padding: 10px; border-radius: 12px; border: 1px solid #cbd5e1; background: #f8fafc; font-weight: 700; font-size: 12px; cursor: pointer; }
+        .btn-confirm-logout { flex: 1; padding: 10px; border-radius: 12px; border: none; background: #ef4444; color: #fff; font-weight: 700; font-size: 12px; cursor: pointer; }
+
+        /* Blocked Screen Overlay */
+        .blocked-screen-overlay { position: fixed; inset: 0; background: radial-gradient(circle at center, #1e0509 0%, #050103 100%); backdrop-filter: blur(16px); z-index: 999999; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .blocked-screen-overlay.active { display: flex; }
+        .blocked-card-3d { width: 100%; max-width: 340px; background: linear-gradient(165deg, #24080e 0%, #120306 100%); border: 2px solid #ef4444; border-radius: 26px; padding: 28px 20px 22px; text-align: center; box-shadow: 0 25px 60px rgba(239, 68, 68, 0.4); color: #ffffff; }
+        .blocked-icon-box { width: 66px; height: 66px; border-radius: 50%; background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 30px; margin: 0 auto 14px; border: 2.5px solid #fecaca; }
+        .blocked-card-3d h2 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+        .blocked-badge-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #fca5a5; font-size: 11px; font-weight: 800; padding: 3px 14px; border-radius: 20px; margin-bottom: 16px; }
+        .blocked-msg-box { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 14px; padding: 12px 14px; margin-bottom: 20px; }
+        .blocked-msg-box p { font-size: 12.5px; color: #fecaca; line-height: 1.6; font-weight: 600; }
+        .blocked-actions-row { display: flex; flex-direction: column; gap: 8px; }
+        .btn-blocked-support { width: 100%; padding: 11px 0; border: none; border-radius: 12px; background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; font-size: 13px; font-weight: 800; cursor: pointer; }
+        .btn-blocked-logout { width: 100%; padding: 10px 0; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; background: transparent; color: #94a3b8; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+        /* Toast */
+        .toast { position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%) translateY(100px); background: #0f172a; color: #FFF; padding: 10px 18px; border-radius: 25px; font-size: 12px; font-weight: 600; transition: all 0.3s ease; z-index: 2500; opacity: 0; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.28); }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .toast.success i { color: #10B981; }
+        .toast.error i { color: #EF4444; }
+        .toast.info i { color: #38bdf8; }
+    </style>
+</head>
+<body>
+
+    <div class="wallet-wrapper">
+        <div class="phone-frame">
+
+            <!-- Top Header -->
+            <div class="top-header">
+                <button class="circle-btn" onclick="window.location.href='index.html'" aria-label="Back">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <span class="page-title">My Profile</span>
+                <button class="circle-btn" onclick="openNotificationsPage()" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="notifBadgeCount">0</span>
+                </button>
+            </div>
+
+            <!-- Scrollable Profile Content -->
+            <div class="profile-scroll">
+
+                <!-- 1. Hero Card (Photo + Name + Blue Badge + 6-Digit UID) -->
+                <div class="profile-hero-card">
+                    <input type="file" id="avatarInput" accept="image/*" style="display: none;" />
+                    <label for="avatarInput" class="avatar-box" title="গ্যালারি থেকে প্রোফাইল ছবি পরিবর্তন করুন">
+                        <div class="avatar-circle">
+                            <img id="profilePhotoImg" src="" alt="Profile Photo" />
+                            <svg id="defaultAvatarSvg" width="76" height="76" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="54" height="54" fill="#4ab51c"/>
+                                <path d="M8 54C9 42 17 38 27 38C37 38 45 42 46 54H8Z" fill="#17385c"/>
+                                <path d="M21 39L27 54L33 39H21Z" fill="#3a6b17"/>
+                                <path d="M17 40L23 50L20 54H13L17 40Z" fill="#214d7c"/>
+                                <path d="M37 40L31 50L34 54H41L37 40Z" fill="#214d7c"/>
+                                <rect x="22" y="32" width="10" height="9" rx="4" fill="#c9855d"/>
+                                <circle cx="17" cy="24" r="3.2" fill="#c9855d"/>
+                                <circle cx="37" cy="24" r="3.2" fill="#c9855d"/>
+                                <rect x="17.5" y="12" width="19" height="23" rx="9.5" fill="#d9966c"/>
+                                <path d="M17 21C16.5 14 20 8.5 27.5 8.5C34.5 8.5 37.5 13.5 37 21C35.5 16.5 32.5 15 27 15C21.5 15 18.5 17 17 21Z" fill="#1f1f24"/>
+                                <path d="M21 11C23 8 30 7 34 11C31 12 24 12 21 11Z" fill="#2d2d35"/>
+                                <path d="M20.5 19.5C21.8 18.7 23.5 18.8 24.5 19.4" stroke="#1f1f24" stroke-width="1.3" stroke-linecap="round"/>
+                                <path d="M29.5 19.4C30.5 18.8 32.2 18.7 33.5 19.5" stroke="#1f1f24" stroke-width="1.3" stroke-linecap="round"/>
+                                <circle cx="22.5" cy="21.5" r="1.2" fill="#1a1a1a"/>
+                                <circle cx="31.5" cy="21.5" r="1.2" fill="#1a1a1a"/>
+                                <path d="M27 21V25.5C27 26.2 26 26.5 25.5 26" stroke="#b3714b" stroke-width="1.2" stroke-linecap="round"/>
+                                <path d="M18 25.5C18.5 31.5 22 34.5 27 34.5C32 34.5 35.5 31.5 36 25.5C34.5 28 31 32 27 32C23 32 19.5 28 18 25.5Z" fill="#5e4334" opacity="0.35"/>
+                                <path d="M22.5 28C24.5 30.8 29.5 30.8 31.5 28H22.5Z" fill="#ffffff"/>
+                            </svg>
+                        </div>
+                        <span class="camera-badge"><i class="fa-solid fa-camera"></i></span>
+                    </label>
+
+                    <!-- Name + Blue Badge + 6-Digit UID next to name -->
+                    <div class="profile-name-row">
+                        <h2 class="profile-name" id="profileName">User</h2>
+                        <span class="verified-blue-badge" id="profileBlueBadge" title="Verified Account">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2.2 L14.8 4.0 L18.1 3.6 L19.1 6.8 L21.8 8.5 L20.7 11.7 L21.8 14.9 L19.1 16.6 L18.1 19.8 L14.8 19.4 L12 21.2 L9.2 19.4 L5.9 19.8 L4.9 16.6 L2.2 14.9 L3.3 11.7 L2.2 8.5 L4.9 6.8 L5.9 3.6 L9.2 4.0 Z" fill="#1877F2" stroke="#1877F2" stroke-width="1.6" stroke-linejoin="round"/>
+                                <path d="M8.5 12.1L10.9 14.5L15.8 9.4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <button class="uid-chip" onclick="copyUID()" title="UID কপি করতে ক্লিক করুন">
+                            <span id="profileUidChip">UID: 000000</span>
+                            <i class="fa-regular fa-copy" style="font-size: 10px;"></i>
+                        </button>
+                    </div>
+
+                    <p class="profile-email" id="profileEmail">loading@email.com</p>
+
+                    <div class="verify-status-row">
+                        <span class="status-pill unverified" id="verifyStatusPill">
+                            <i class="fa-solid fa-shield"></i> Unverified
+                        </span>
+                        <button class="btn-verify-mini" id="verifyNowBtn" onclick="openVerifyModal()">
+                            Verify Now (৳50)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Financial Summary 4-Box Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Main Balance</span>
+                            <span class="stat-dot dot-lime"></span>
+                        </div>
+                        <div class="stat-val" id="statBalance">0.00$</div>
+                        <div class="stat-sub" id="statBalanceBDT">≈ 0.00 BDT</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Earned</span>
+                            <span class="stat-dot dot-dark"></span>
+                        </div>
+                        <div class="stat-val" id="statTotalEarn">0.00$</div>
+                        <div class="stat-sub" id="statTotalEarnBDT">≈ 0.00 BDT</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Today Earn</span>
+                            <span class="stat-dot dot-orange"></span>
+                        </div>
+                        <div class="stat-val" id="statTodayEarn">0.00$</div>
+                        <div class="stat-sub" id="statTodayTasks">0 Tasks Today</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Refer Bonus</span>
+                            <span class="stat-dot dot-magenta"></span>
+                        </div>
+                        <div class="stat-val" id="statReferBonus">0.00$</div>
+                        <div class="stat-sub" id="statTotalWithdraw">Withdraw: 0.00$</div>
+                    </div>
+                </div>
+
+                <!-- 3. Detailed Account Information -->
+                <div class="section-card">
+                    <div class="section-heading">
+                        <i class="fa-regular fa-id-card"></i>
+                        <span>Account Details</span>
+                    </div>
+                    <div class="detail-list">
+                        <div class="detail-row">
+                            <span class="detail-key">Full Name</span>
+                            <span class="detail-val" id="detailName">—</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-key">6-Digit User ID</span>
+                            <span class="detail-val mono" id="detailUid" style="cursor:pointer;" onclick="copyUID()">000000 📋</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-key">Email Address</span>
+                            <span class="detail-val" id="detailEmail">—</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-key">Verification Status</span>
+                            <span class="detail-val" id="detailStatus">Unverified</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-key">Referred By (UID)</span>
+                            <span class="detail-val mono" id="detailReferredBy">None</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-key">Completed Tasks</span>
+                            <span class="detail-val mono" id="detailTasksCount">0</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-key">Member Since</span>
+                            <span class="detail-val" id="detailJoinedDate">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Compact Logout Button -->
+                <div class="logout-wrap">
+                    <button class="btn-logout-compact" onclick="openLogoutModal()">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>লগআউট</span>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="bottom-nav">
+                <div class="nav-item" onclick="window.location.href='index.html'">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4.5 7.5V5.8A1.8 1.8 0 0 1 6.3 4H17a1.5 1.5 0 0 1 1.5 1.5v2"/>
+                        <rect x="3.5" y="7.5" width="17" height="12.5" rx="2.2"/>
+                        <path d="M15.5 11.8H21v4h-5.5a2 2 0 0 1 0-4Z"/>
+                        <circle cx="16" cy="13.8" r="0.8" fill="currentColor" stroke="none"/>
+                    </svg>
+                    <span class="nav-label">Wallet</span>
+                </div>
+
+                <div class="nav-item" onclick="window.location.href='refer.html'">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9.5" cy="8" r="3.2"/>
+                        <path d="M4 19c0-3 2.4-5.2 5.5-5.2s5.5 2.2 5.5 5.2"/>
+                        <line x1="18.5" y1="8.5" x2="18.5" y2="13.5"/>
+                        <line x1="16" y1="11" x2="21" y2="11"/>
+                    </svg>
+                    <span class="nav-label">Refer</span>
+                </div>
+
+                <div class="nav-item" onclick="window.location.href='support.html'">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 13v-1a8 8 0 0 1 16 0v1"/>
+                        <rect x="3" y="12.5" width="3.5" height="5" rx="1.5"/>
+                        <rect x="17.5" y="12.5" width="3.5" height="5" rx="1.5"/>
+                        <path d="M19.5 17.5v1a2.5 2.5 0 0 1-2.5 2.5h-4"/>
+                    </svg>
+                    <span class="nav-label">Customer<br>Service</span>
+                </div>
+
+                <div class="nav-item active">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="3.5"/>
+                        <path d="M5.5 19.5c0-3.3 2.8-5.5 6.5-5.5s6.5 2.2 6.5 5.5"/>
+                    </svg>
+                    <span class="nav-label">Profile</span>
+                </div>
+
+                <div class="nav-item" onclick="window.location.href='dashboard.html'">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="4" width="6.5" height="6.5" rx="1.3"/>
+                        <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.3"/>
+                        <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.3"/>
+                        <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.3"/>
+                    </svg>
+                    <span class="nav-label">Dashboard</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ACCOUNT BLOCKED OVERLAY -->
+    <div class="blocked-screen-overlay" id="accountBlockedScreen">
+        <div class="blocked-card-3d">
+            <div class="blocked-icon-box"><i class="fa-solid fa-ban"></i></div>
+            <h2>অ্যাকাউন্ট স্থগিত করা হয়েছে</h2>
+            <div class="blocked-badge-tag"><i class="fa-solid fa-triangle-exclamation"></i><span>Account Suspended</span></div>
+            <div class="blocked-msg-box">
+                <p>আমরা আপনার অ্যাকাউন্টে অবৈধ কার্যকলাপ উপলব্ধ করেছি, সেকারণে আপনার অ্যাকাউন্ট ও সেখানে থাকা ব্যালেন্স বাজেয়াপ্ত করা হয়েছে।</p>
+            </div>
+            <div class="blocked-actions-row">
+                <button type="button" class="btn-blocked-support" onclick="window.location.href='support.html'"><i class="fa-solid fa-headset"></i> কন্টাক্ট সাপোর্ট (Support)</button>
+                <button type="button" class="btn-blocked-logout" onclick="confirmLogout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> লগআউট করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 50 BDT VERIFICATION MODAL -->
+    <div class="verify-modal-overlay" id="verificationModal">
+        <div class="verify-modal-card">
+            <button type="button" class="verify-close-btn" onclick="closeVerifyModal()">✕</button>
+            <div class="verify-badge-large"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>Account Verification</h3>
+            <span class="verify-fee-pill">Fee: ৳50 BDT (~$0.42 USD)</span>
+            <div class="verify-benefits-list">
+                <div><i class="fa-solid fa-circle-check"></i> Unlock all Video &amp; Cash BD Tasks</div>
+                <div><i class="fa-solid fa-circle-check"></i> Enable instant Cash Withdrawals</div>
+                <div><i class="fa-solid fa-circle-check"></i> Get Blue Verified Badge next to your name</div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+                <button type="button" class="btn-verify-now" id="btnVerifySubmit" onclick="processAccountVerification()">
+                    <i class="fa-solid fa-lock-open"></i> Pay ৳50 &amp; Verify Now
+                </button>
+                <button type="button" class="btn-verify-later" onclick="closeVerifyModal()">Maybe Later</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGOUT MODAL -->
+    <div class="logout-modal-overlay" id="logoutModal">
+        <div class="logout-modal-card">
+            <div class="logout-icon-box"><i class="fa-solid fa-arrow-right-from-bracket"></i></div>
+            <h3>লগআউট নিশ্চিত করুন</h3>
+            <p>আপনি কি সত্যিই আপনার অ্যাকাউন্ট থেকে লগআউট করতে চান?</p>
+            <div class="logout-actions">
+                <button type="button" class="btn-cancel-logout" onclick="closeLogoutModal()">বাতিল</button>
+                <button type="button" class="btn-confirm-logout" onclick="confirmLogout()">লগআউট</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toastBox">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMsg">Notification message</span>
+    </div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(() => {});
+        }
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBrG81DRVjx040QhiT68yyRErGXjuCPdS4",
+            authDomain: "micro-task-2906d.firebaseapp.com",
+            projectId: "micro-task-2906d",
+            storageBucket: "micro-task-2906d.firebasestorage.app",
+            messagingSenderId: "642332420854",
+            appId: "1:642332420854:web:67115930992e7685b49ad7",
+            measurementId: "G-N76WH82XYJ"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+
+        const USD_TO_BDT = 120;
+        let currentUserDoc = null;
+        let liveEarningsUnsub = null;
+        let currentUnreadNotifIds = [];
+        let userCreatedAtMs = 0;
+
+        function getTodayString() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function isDateToday(dateVal) {
+            if (!dateVal) return false;
+            const now = new Date();
+            const todayY = now.getFullYear(), todayM = now.getMonth(), todayD = now.getDate();
+            let d = null;
+            if (typeof dateVal === 'object' && dateVal !== null && typeof dateVal.toDate === 'function') d = dateVal.toDate();
+            else if (dateVal instanceof Date) d = dateVal;
+            else if (typeof dateVal === 'number') d = new Date(dateVal);
+            else if (typeof dateVal === 'string') {
+                const parts = dateVal.trim().split(/[-/]/);
+                if (parts.length === 3) {
+                    if (parts[0].length === 4) return parseInt(parts[0], 10) === todayY && (parseInt(parts[1], 10) - 1) === todayM && parseInt(parts[2], 10) === todayD;
+                    if (parts[2].length === 4) return parseInt(parts[2], 10) === todayY && (parseInt(parts[1], 10) - 1) === todayM && parseInt(parts[0], 10) === todayD;
+                }
+                d = new Date(dateVal.trim());
+            }
+            return d && !isNaN(d.getTime()) && d.getFullYear() === todayY && d.getMonth() === todayM && d.getDate() === todayD;
+        }
+
+        function formatJoinedDate(dateVal) {
+            if (!dateVal) return "Active Member";
+            let d = null;
+            if (typeof dateVal === 'object' && dateVal !== null && typeof dateVal.toDate === 'function') d = dateVal.toDate();
+            else d = new Date(dateVal);
+            if (!d || isNaN(d.getTime())) return "Active Member";
+            return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        }
+
+        function maskUserName(name) {
+            if (!name) return "User***";
+            name = name.trim();
+            return name.length <= 2 ? name + "***" : name.slice(0, 2) + "****";
+        }
+
+        function renderProfileUI() {
+            if (!currentUserDoc) return;
+            const name = currentUserDoc.name || 'User';
+            const uid = currentUserDoc.uid || '000000';
+            const email = currentUserDoc.email || '—';
+            const verified = currentUserDoc.isVerified === true;
+
+            const balUSD = Number(currentUserDoc.balanceUSD || 0);
+            const totalEarnUSD = Number(currentUserDoc.totalEarnUSD || 0);
+            const todayEarnUSD = (!currentUserDoc.lastEarnDate || isDateToday(currentUserDoc.lastEarnDate))
+                ? Number(currentUserDoc.todayEarnUSD || 0) : 0;
+            const referBonusUSD = Number(currentUserDoc._totalReferBonus || 0);
+            const withdrawUSD = Number(currentUserDoc.totalWithdrawUSD || 0);
+
+            document.getElementById('profileName').textContent = name;
+            document.getElementById('profileUidChip').textContent = `UID: ${uid}`;
+            document.getElementById('profileEmail').textContent = email;
+
+            document.getElementById('profileBlueBadge').style.display = verified ? 'inline-flex' : 'none';
+
+            const pill = document.getElementById('verifyStatusPill');
+            const verifyBtn = document.getElementById('verifyNowBtn');
+            if (verified) {
+                pill.className = 'status-pill verified';
+                pill.innerHTML = `<i class="fa-solid fa-shield-halved"></i> Verified Member`;
+                verifyBtn.style.display = 'none';
+            } else {
+                pill.className = 'status-pill unverified';
+                pill.innerHTML = `<i class="fa-solid fa-shield"></i> Unverified`;
+                verifyBtn.style.display = 'inline-block';
+            }
+
+            document.getElementById('statBalance').textContent = `${balUSD.toFixed(2)}$`;
+            document.getElementById('statBalanceBDT').textContent = `≈ ${(balUSD * USD_TO_BDT).toFixed(2)} BDT`;
+            document.getElementById('statTotalEarn').textContent = `${totalEarnUSD.toFixed(2)}$`;
+            document.getElementById('statTotalEarnBDT').textContent = `≈ ${(totalEarnUSD * USD_TO_BDT).toFixed(2)} BDT`;
+            document.getElementById('statTodayEarn').textContent = `${todayEarnUSD.toFixed(2)}$`;
+            document.getElementById('statReferBonus').textContent = `${referBonusUSD.toFixed(2)}$`;
+            document.getElementById('statTotalWithdraw').textContent = `Withdraw: ${withdrawUSD.toFixed(2)}$`;
+
+            document.getElementById('detailName').textContent = name;
+            document.getElementById('detailUid').textContent = `${uid} 📋`;
+            document.getElementById('detailEmail').textContent = email;
+            document.getElementById('detailStatus').textContent = verified ? 'Verified ✓' : 'Unverified';
+            document.getElementById('detailStatus').style.color = verified ? '#15803d' : '#dc2626';
+            document.getElementById('detailReferredBy').textContent = currentUserDoc.referredBy ? `UID: ${currentUserDoc.referredBy}` : 'Direct Join';
+            document.getElementById('detailJoinedDate').textContent = formatJoinedDate(currentUserDoc.createdAt);
+        }
+
+        (function restoreCachedProfile() {
+            const cachedUser = JSON.parse(localStorage.getItem('microtask_cached_user'));
+            if (cachedUser && cachedUser.uid) {
+                currentUserDoc = cachedUser;
+                if (cachedUser.isBlocked === true) {
+                    document.getElementById('accountBlockedScreen').classList.add('active');
+                }
+                renderProfileUI();
+            }
+        })();
+
+        const avatarInput = document.getElementById('avatarInput');
+        const profilePhotoImg = document.getElementById('profilePhotoImg');
+        const defaultAvatarSvg = document.getElementById('defaultAvatarSvg');
+
+        const savedPhoto = localStorage.getItem('userProfilePhoto');
+        if (savedPhoto) {
+            profilePhotoImg.src = savedPhoto;
+            profilePhotoImg.style.display = 'block';
+            defaultAvatarSvg.style.display = 'none';
+        }
+
+        avatarInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const dataUrl = event.target.result;
+                profilePhotoImg.src = dataUrl;
+                profilePhotoImg.style.display = 'block';
+                defaultAvatarSvg.style.display = 'none';
+                try { localStorage.setItem('userProfilePhoto', dataUrl); } catch (err) {}
+                showToast("প্রোফাইল ছবি আপডেট হয়েছে!", "success");
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function copyUID() {
+            const uidText = currentUserDoc && currentUserDoc.uid ? String(currentUserDoc.uid) : '';
+            if (!uidText || uidText === '000000') { showToast("UID পাওয়া যায়নি!", "error"); return; }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(uidText).then(() => showToast("UID কপি হয়েছে: " + uidText, "success")).catch(() => fallbackCopy(uidText));
+            } else { fallbackCopy(uidText); }
+        }
+
+        function fallbackCopy(text) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.left = "-9999px";
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try { document.execCommand('copy'); showToast("UID কপি হয়েছে: " + text, "success"); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        function listenToLiveEarnings(userUid) {
+            if (liveEarningsUnsub) { liveEarningsUnsub(); liveEarningsUnsub = null; }
+            if (!userUid) return;
+
+            const my6DigitUID = currentUserDoc ? String(currentUserDoc.uid || '').trim() : '';
+            const uidList = [userUid];
+            if (my6DigitUID && my6DigitUID !== userUid) uidList.push(my6DigitUID);
+
+            liveEarningsUnsub = db.collection("task_history")
+                .where("uid", "in", uidList)
+                .onSnapshot(snap => {
+                    let calculatedToday = 0;
+                    let calculatedTotal = 0;
+                    let totalReferBonus = 0;
+                    let todayTasksCount = 0;
+                    let totalTasksCount = 0;
+
+                    snap.forEach(doc => {
+                        const h = doc.data();
+                        const amount = Number(h.amountUSD || h.amount || h.reward || h.earn || 0);
+                        totalTasksCount++;
+                        if (amount > 0) {
+                            calculatedTotal += amount;
+                            const tType = String(h.taskType || '').toLowerCase();
+                            if (tType.includes('refer')) totalReferBonus += amount;
+
+                            const itemDate = h.date || h.createdAt || h.timestamp;
+                            if (isDateToday(itemDate) || (!itemDate && doc.metadata && doc.metadata.hasPendingWrites)) {
+                                calculatedToday += amount;
+                                todayTasksCount++;
+                            }
+                        }
+                    });
+
+                    if (currentUserDoc) {
+                        const existingToday = (currentUserDoc.lastEarnDate && isDateToday(currentUserDoc.lastEarnDate)) ? Number(currentUserDoc.todayEarnUSD || 0) : 0;
+                        const existingTotal = Number(currentUserDoc.totalEarnUSD || 0);
+
+                        currentUserDoc.todayEarnUSD = parseFloat(Math.max(calculatedToday, existingToday).toFixed(4));
+                        currentUserDoc.totalEarnUSD = parseFloat(Math.max(calculatedTotal, existingTotal).toFixed(4));
+                        currentUserDoc._totalReferBonus = parseFloat(totalReferBonus.toFixed(2));
+
+                        document.getElementById('statTodayTasks').textContent = `${todayTasksCount} Tasks Today`;
+                        document.getElementById('detailTasksCount').textContent = totalTasksCount;
+                        renderProfileUI();
+                    }
+                });
+        }
+
+        function openVerifyModal() {
+            if (currentUserDoc && currentUserDoc.isVerified === true) {
+                showToast("আপনার অ্যাকাউন্ট ইতিমধ্যেই ভেরিফাইড!", "success");
+                return;
+            }
+            document.getElementById('verificationModal').classList.add('active');
+        }
+        function closeVerifyModal() { document.getElementById('verificationModal').classList.remove('active'); }
+
+        function processAccountVerification() {
+            const user = auth.currentUser;
+            if (!user) { showToast("Please sign in first!", "error"); return; }
+
+            const feeUSD = parseFloat((50 / USD_TO_BDT).toFixed(4));
+            const currentBal = currentUserDoc ? Number(currentUserDoc.balanceUSD || 0) : 0;
+
+            if (currentBal < feeUSD) {
+                showToast("পর্যাপ্ত ব্যালেন্স নেই! কমপক্ষে ৳৫০ (~$0.42) প্রয়োজন।", "error");
+                setTimeout(() => { closeVerifyModal(); window.location.href = "deposit.html"; }, 1500);
+                return;
+            }
+
+            const btn = document.getElementById('btnVerifySubmit');
+            btn.disabled = true;
+            btn.innerText = "Processing...";
+            const todayStr = getTodayString();
+            const userRef = db.collection("users").doc(user.uid);
+
+            db.runTransaction(async (transaction) => {
+                const snap = await transaction.get(userRef);
+                if (!snap.exists) throw new Error("User document not exist!");
+                const uData = snap.data();
+                if (uData.isVerified) throw new Error("Account is already verified!");
+                const liveBal = Number(uData.balanceUSD || 0);
+                if (liveBal < feeUSD) throw new Error("Insufficient Balance! Need at least ৳50.");
+                const newBal = parseFloat((liveBal - feeUSD).toFixed(4));
+                transaction.update(userRef, { balanceUSD: newBal, isVerified: true, verifiedDate: todayStr });
+                return { ...uData, newBal };
+            }).then(async (resData) => {
+                if (currentUserDoc) {
+                    currentUserDoc.isVerified = true;
+                    currentUserDoc.verifiedDate = todayStr;
+                    currentUserDoc.balanceUSD = resData.newBal;
+                }
+                const cached = JSON.parse(localStorage.getItem('microtask_cached_user')) || {};
+                cached.isVerified = true;
+                cached.verifiedDate = todayStr;
+                cached.balanceUSD = resData.newBal;
+                localStorage.setItem('microtask_cached_user', JSON.stringify(cached));
+
+                renderProfileUI();
+                closeVerifyModal();
+                showToast("অ্যাকাউন্ট ভেরিফাইড হয়েছে! ব্লু ব্যাজ যুক্ত হয়েছে।", "success");
+
+                const refUID = resData.referredBy ? String(resData.referredBy).trim() : null;
+                if (!refUID) return;
+                const bonusUSD = parseFloat((40 / USD_TO_BDT).toFixed(4));
+                const maskedUser = maskUserName(resData.name || 'Member');
+                try {
+                    const snap = await db.collection("users").where("uid", "==", refUID).limit(1).get();
+                    if (snap.empty) return;
+                    await db.runTransaction(async (t) => {
+                        const rSnap = await t.get(snap.docs[0].ref);
+                        if (!rSnap.exists) return;
+                        const rData = rSnap.data();
+                        const isRefToday = isDateToday(rData.lastEarnDate);
+                        t.update(snap.docs[0].ref, {
+                            balanceUSD: parseFloat((Number(rData.balanceUSD || 0) + bonusUSD).toFixed(4)),
+                            totalEarnUSD: parseFloat((Number(rData.totalEarnUSD || 0) + bonusUSD).toFixed(4)),
+                            todayEarnUSD: parseFloat(((isRefToday ? Number(rData.todayEarnUSD || 0) : 0) + bonusUSD).toFixed(4)),
+                            lastEarnDate: todayStr
+                        });
+                    });
+                    db.collection("task_history").add({ uid: snap.docs[0].id, amountUSD: bonusUSD, amountBDT: 40.00, taskType: "referral_bonus", title: "Referral Bonus", date: todayStr, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+                    db.collection("notifications").add({ targetUid: refUID, category: "earnings", method: "referral_bonus", title: "🎉 ৳৪০ রেফারেল বোনাস জমা হয়েছে!", message: `অভিনন্দন! আপনার রেফারেল ${maskedUser} অ্যাকাউন্ট ৫০ টাকায় ভেরিফাই করেছে। আপনার অ্যাকাউন্টে ৳৪০ ($0.33) বোনাস যোগ হয়েছে!`, actionUrl: "refer.html", createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+                } catch (e) {}
+            }).catch(err => {
+                showToast(err.message || "Verification failed!", "error");
+            }).finally(() => {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-lock-open"></i> Pay ৳50 &amp; Verify Now`;
+            });
+        }
+
+        function openLogoutModal() { document.getElementById('logoutModal').classList.add('active'); }
+        function closeLogoutModal() { document.getElementById('logoutModal').classList.remove('active'); }
+        function confirmLogout() {
+            closeLogoutModal();
+            auth.signOut().then(() => {
+                localStorage.removeItem('microtask_cached_user');
+                window.location.href = 'index.html';
+            });
+        }
+
+        function initNotificationBadge() {
+            const badge = document.getElementById('notifBadgeCount');
+            db.collection("notifications").onSnapshot(snapshot => {
+                const readIds = JSON.parse(localStorage.getItem('read_notif_ids') || '[]');
+                const deletedIds = JSON.parse(localStorage.getItem('deleted_notif_ids') || '[]');
+                const cachedUser = JSON.parse(localStorage.getItem('microtask_cached_user')) || {};
+                const myUID = String(cachedUser.uid || '').trim();
+                let unreadCount = 0;
+                currentUnreadNotifIds = [];
+
+                snapshot.forEach(doc => {
+                    if (deletedIds.includes(doc.id)) return;
+                    const n = doc.data();
+                    const target = String(n.targetUid || '').trim();
+                    const isForMe = (target !== '' && (target === myUID || (auth.currentUser && target === auth.currentUser.uid)));
+                    const isGlobal = (target === 'all' || target === '');
+                    let isTimeValid = true;
+                    if (isGlobal && userCreatedAtMs > 0 && n.createdAt) {
+                        const notifTime = n.createdAt.toMillis ? n.createdAt.toMillis() : new Date(n.createdAt).getTime();
+                        if (notifTime < userCreatedAtMs) isTimeValid = false;
+                    }
+                    if (isForMe || (isGlobal && isTimeValid)) {
+                        if (!readIds.includes(doc.id)) { unreadCount++; currentUnreadNotifIds.push(doc.id); }
+                    }
+                });
+
+                if (unreadCount > 0) {
+                    badge.innerText = unreadCount > 9 ? '9+' : unreadCount;
+                    badge.style.display = 'flex';
+                } else {
+                    badge.innerText = '0';
+                    badge.style.display = 'none';
+                }
+            });
+        }
+
+        function openNotificationsPage() {
+            if (currentUnreadNotifIds.length > 0) {
+                const readIds = JSON.parse(localStorage.getItem('read_notif_ids') || '[]');
+                localStorage.setItem('read_notif_ids', JSON.stringify(Array.from(new Set([...readIds, ...currentUnreadNotifIds]))));
+            }
+            window.location.href = 'notifications.html';
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toastBox');
+            const toastMsg = document.getElementById('toastMsg');
+            const icon = toast.querySelector('i');
+            toastMsg.innerText = message;
+            toast.className = `toast ${type} show`;
+            if (type === 'success') icon.className = 'fa-solid fa-circle-check';
+            else if (type === 'error') icon.className = 'fa-solid fa-circle-exclamation';
+            else icon.className = 'fa-solid fa-circle-info';
+            setTimeout(() => { toast.classList.remove('show'); }, 2200);
+        }
+
+        auth.onAuthStateChanged(user => {
+            if (user) {
+                db.collection("users").doc(user.uid).onSnapshot(doc => {
+                    if (doc.exists) {
+                        currentUserDoc = doc.data();
+                        if (currentUserDoc.isBlocked === true) document.getElementById('accountBlockedScreen').classList.add('active');
+                        else document.getElementById('accountBlockedScreen').classList.remove('active');
+
+                        if (currentUserDoc.createdAt) {
+                            userCreatedAtMs = currentUserDoc.createdAt.toMillis ? currentUserDoc.createdAt.toMillis() : new Date(currentUserDoc.createdAt).getTime();
+                        }
+
+                        localStorage.setItem('microtask_cached_user', JSON.stringify(currentUserDoc));
+                        renderProfileUI();
+                        initNotificationBadge();
+                        if (!liveEarningsUnsub) listenToLiveEarnings(user.uid);
+                    }
+                });
+            } else {
+                localStorage.removeItem('microtask_cached_user');
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>
