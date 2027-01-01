@@ -1,14 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#f3f3f3">
-    <title>MicroTask — Wallet & Earn</title>
+    <meta name="theme-color" content="#ff0000">
+    <title>Taka Gor — Wallet &amp; Earn</title>
     <link rel="manifest" href="manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Firebase SDK (Compat Version) -->
@@ -27,14 +28,14 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Hind Siliguri', 'Outfit', 'Plus Jakarta Sans', sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
         html, body {
             width: 100%;
             min-height: 100dvh;
-            background: #e5e5e5;
+            background: #e5e7eb;
             color: #111111;
             overflow-x: hidden;
         }
@@ -66,7 +67,7 @@
             opacity: 1;
         }
 
-        /* 1. AUTH SCREEN */
+        /* ================= 1. AUTH SCREEN ================= */
         .auth-phone {
             width: 100%;
             max-width: 460px;
@@ -126,90 +127,98 @@
         .social-circle.google { color: #4285f4; }
         .social-circle.facebook { color: #1877f2; font-family: Arial, sans-serif; font-size: 22px; }
 
-        /* 2. NEW WALLET UI MODEL (Balanced Full-Height Layout) */
+        /* ================= 2. TAKA GOR NEW DASHBOARD ================= */
         .wallet-wrapper {
             display: none;
             width: 100%;
             min-height: 100dvh;
-            align-items: center;
             justify-content: center;
         }
 
-        .phone-frame {
+        .app-container {
             width: 100%;
-            max-width: 440px;
+            max-width: 430px;
+            background-color: #f3f4f6;
             min-height: 100dvh;
-            background-color: #f3f3f3;
-            display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
             position: relative;
-            user-select: none;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
+            padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+            overflow-x: hidden;
         }
 
-        @media (min-width: 500px) {
-            .wallet-wrapper {
-                padding: 20px;
-                background-color: #c9c9c9;
-            }
-            .phone-frame {
-                width: 380px;
-                min-height: 700px;
-                max-height: 780px;
-                border-radius: 44px;
-                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12), inset 0 0 0 2px #ffffff;
-                overflow: hidden;
-            }
-        }
-
-        /* Header */
+        /* হেডার সেকশন */
         .header {
+            background: linear-gradient(180deg, #ff0000 0%, #d90000 100%);
+            color: white;
+            padding: max(14px, env(safe-area-inset-top)) 16px 26px 16px;
+            border-bottom-left-radius: 28px;
+            border-bottom-right-radius: 28px;
+            box-shadow: 0 4px 12px rgba(217, 0, 0, 0.35);
+        }
+
+        .top-bar {
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            padding: max(18px, env(safe-area-inset-top)) 20px 4px;
-            flex-shrink: 0;
+            align-items: center;
+            margin-bottom: 14px;
         }
 
         .user-info {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             min-width: 0;
+        }
+
+        .menu-btn {
+            font-size: 22px;
+            cursor: pointer;
+            padding: 5px;
+            flex-shrink: 0;
         }
 
         .avatar {
-            width: 54px;
-            height: 54px;
+            width: 40px;
+            height: 40px;
+            background-color: #008000;
+            border: 2px solid #ffffff;
             border-radius: 50%;
-            background-color: #4ab51c;
-            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            flex-shrink: 0;
+            font-weight: 700;
+            font-size: 17px;
+            overflow: hidden;
             cursor: pointer;
-            transition: transform 0.15s ease;
+            flex-shrink: 0;
+            color: #ffffff;
         }
-        .avatar:active { transform: scale(0.94); }
-        .avatar img { width: 100%; height: 100%; object-fit: cover; display: none; }
 
-        .greeting-wrap {
-            display: flex;
-            align-items: center;
-            gap: 6px;
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .app-title {
             min-width: 0;
         }
 
-        .greeting {
-            font-size: 16.5px;
+        .title-verified-row {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .app-title h2 {
+            font-size: 18px;
             font-weight: 700;
-            color: #1f1f1f;
-            letter-spacing: -0.2px;
-            max-width: 180px;
+            line-height: 1.15;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            max-width: 175px;
         }
 
         .verified-blue-badge {
@@ -217,33 +226,49 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            filter: drop-shadow(0 1px 3px rgba(24, 119, 242, 0.35));
+            filter: drop-shadow(0 1px 3px rgba(255, 255, 255, 0.45));
         }
 
-        .header-actions { display: flex; align-items: center; flex-shrink: 0; }
+        .app-title span.sub-uid {
+            font-size: 11.5px;
+            opacity: 0.92;
+            display: block;
+        }
 
-        .icon-btn {
-            position: relative;
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            border: 1.5px solid #e0e0e0;
-            background: transparent;
+        .header-right {
             display: flex;
             align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: transform 0.15s ease;
+            gap: 10px;
+            flex-shrink: 0;
         }
-        .icon-btn:active { transform: scale(0.94); }
+
+        .verify-pill-mini {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            color: #fff;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 14px;
+            cursor: pointer;
+        }
+
+        .notif-icon {
+            position: relative;
+            font-size: 23px;
+            cursor: pointer;
+            color: #ffd700;
+            padding: 2px;
+        }
 
         .notif-badge {
             position: absolute;
-            top: -2px;
-            right: -2px;
-            background: #ef4444;
-            color: #fff;
-            font-size: 9.5px;
+            top: -4px;
+            right: -5px;
+            background-color: #ffffff;
+            color: #e60000;
+            border: 1.5px solid #e60000;
+            font-size: 10px;
             font-weight: 800;
             min-width: 18px;
             height: 18px;
@@ -251,121 +276,466 @@
             display: none;
             align-items: center;
             justify-content: center;
-            border: 2px solid #f3f3f3;
             padding: 0 3px;
         }
 
-        /* Middle Content Wrapper (Evenly distributes space, eliminates blank gap) */
-        .wallet-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-evenly;
-            padding: 2px 0 10px;
-        }
-
-        /* Responsive Larger Radial Chart */
-        .chart-section {
+        /* ছোট ও স্মার্ট ব্যালেন্স পিল */
+        .balance-container {
             display: flex;
             justify-content: center;
+        }
+
+        .balance-pill {
+            background-color: #ffffff;
+            color: #d90000;
+            width: 190px;
+            height: 34px;
+            border-radius: 20px;
+            display: flex;
             align-items: center;
-            padding: 0 6px;
+            padding: 3px 8px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+            user-select: none;
+            border: 1.5px solid rgba(255,255,255,0.9);
         }
-        .chart-section svg {
-            width: 100%;
-            max-width: 382px;
-            height: auto;
-            max-height: 320px;
-        }
-        .chart-label { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 10.5px; fill: #222222; }
-        .chart-sublabel { font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 8.8px; fill: #555555; }
-        .chart-number { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 16px; fill: #181818; }
-        .chart-clickable { cursor: pointer; }
 
-        /* Larger Balance Section */
-        .balance-section {
+        .taka-circle {
+            width: 24px;
+            height: 24px;
+            background-color: #e60000;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 13px;
+            z-index: 2;
+            transition: transform 0.35s ease;
+            flex-shrink: 0;
+        }
+
+        .balance-text {
+            flex: 1;
             text-align: center;
-            margin-top: -4px;
-        }
-        .balance-label { font-size: 14px; font-weight: 600; color: #333333; margin-bottom: 3px; }
-        .balance-amount {
-            font-family: 'Space Mono', monospace;
-            font-size: 32px;
             font-weight: 700;
-            color: #111111;
-            letter-spacing: 0.4px;
-            line-height: 1.12;
-        }
-        .balance-divider { width: 58px; height: 1.5px; background-color: #9e9e9e; margin: 7px auto 8px; }
-        .hold-label { font-size: 13.5px; font-weight: 600; color: #333333; margin-bottom: 6px; }
-        .hold-badge {
-            display: inline-block;
-            background-color: #e4e4e4;
-            color: #111111;
-            font-family: 'Space Mono', monospace;
-            font-size: 18px;
-            font-weight: 700;
-            padding: 5px 20px;
-            border-radius: 22px;
+            font-size: 13px;
+            transition: opacity 0.2s ease;
         }
 
-        /* Larger Action Cards Row */
-        .actions-row {
+        .balance-pill.active .taka-circle {
+            transform: translateX(147px);
+        }
+
+        /* চলমান নোটিশ বার */
+        .notice-bar {
+            background-color: #ffffff;
+            margin: -14px 14px 10px 14px;
+            padding: 7px 12px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+            border-left: 4px solid #008000;
+        }
+
+        .notice-bar marquee {
+            font-size: 13px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        /* সেকশন হেডার */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 16px 5px 16px;
+            margin-top: 4px;
+        }
+
+        .section-title {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .see-all {
+            font-size: 13px;
+            color: #374151;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* কার্ড গ্রিড */
+        .grid-menu {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 4px 14px 10px 14px;
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 11px 5px 9px 5px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 88px;
+        }
+
+        .card:active {
+            transform: scale(0.94);
+        }
+
+        .svg-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 5px;
+        }
+
+        .grid-4 .svg-icon {
+            width: 40px;
+            height: 40px;
+        }
+
+        .card p {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #222;
+            line-height: 1.2;
+        }
+
+        .grid-4 .card p {
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        /* আকর্ষণীয় ও স্লিম ৪ ধাপের রেফার বোনাস মিশন কার্ড */
+        .refer-mission-card {
+            margin: 2px 14px 10px 14px;
+            background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+            border-radius: 14px;
+            padding: 9px 10px 10px 10px;
+            box-shadow: 0 3px 10px rgba(0, 106, 78, 0.12);
+            border: 1.5px solid #bbf7d0;
+        }
+
+        .refer-header {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 6px;
+            padding-left: 2px;
+        }
+
+        .refer-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #065f46;
+        }
+
+        .stepper-wrapper {
+            position: relative;
+            padding: 2px 0;
+        }
+
+        .stepper-line-bg {
+            position: absolute;
+            top: 39px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: #e5e7eb;
+            border-radius: 4px;
+            z-index: 1;
+        }
+
+        .stepper-line-yellow {
+            position: absolute;
+            top: 39px;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #f59e0b, #facc15);
+            border-radius: 4px;
+            z-index: 2;
+            transition: width 0.35s ease;
+        }
+
+        .stepper-line-green {
+            position: absolute;
+            top: 39px;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #16a34a, #22c55e);
+            border-radius: 4px;
+            z-index: 3;
+            transition: width 0.35s ease;
+        }
+
+        .stepper-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 11px;
-            padding: 6px 18px 8px;
+            position: relative;
+            z-index: 4;
         }
-        .action-item {
-            background-color: #eaeaea;
-            color: #181818;
-            border-radius: 20px;
-            padding: 14px 4px 12px;
+
+        .step-item {
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 7px;
             cursor: pointer;
-            transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+            user-select: none;
         }
-        .action-icon-wrap { height: 36px; display: flex; align-items: center; justify-content: center; }
-        .action-item:active { transform: scale(0.95); }
-        .action-item.active { background-color: #141414; color: #8ad91c; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14); }
-        .action-label { font-size: 12px; font-weight: 600; letter-spacing: 0.1px; }
 
-        /* Bottom Navigation Bar (iPhone safe-area friendly) */
+        .step-reward {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #4b5563;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            padding: 0px 7px;
+            height: 18px;
+            line-height: 16px;
+            border-radius: 10px;
+            margin-bottom: 5px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+        }
+
+        .step-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #f9fafb, #e5e7eb);
+            border: 2.5px solid #cbd5e1;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12.5px;
+            font-weight: 700;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            transition: all 0.25s ease;
+        }
+
+        .step-item.ready .step-circle {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            border-color: #fef08a;
+            color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28), 0 3px 6px rgba(245, 158, 11, 0.35);
+            animation: pulseGlow 1.5s infinite;
+        }
+
+        .step-item.ready .step-reward {
+            background: linear-gradient(90deg, #fef08a, #fde047);
+            border-color: #f59e0b;
+            color: #92400e;
+        }
+
+        .step-item.completed .step-circle {
+            background: linear-gradient(135deg, #16a34a, #22c55e);
+            border-color: #bbf7d0;
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(22, 163, 74, 0.35);
+        }
+
+        .step-item.completed .step-reward {
+            background: #dcfce7;
+            border-color: #4ade80;
+            color: #166534;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .step-req {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: #374151;
+            margin-top: 3px;
+            line-height: 1.15;
+        }
+
+        .step-status {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #9ca3af;
+            line-height: 1.15;
+        }
+
+        .step-item.ready .step-status { color: #d97706; }
+        .step-item.completed .step-status { color: #16a34a; }
+
+        /* ফুটার বটম নেভিগেশন বার */
         .bottom-nav {
-            flex-shrink: 0;
-            height: calc(74px + env(safe-area-inset-bottom, 0px));
-            padding-bottom: env(safe-area-inset-bottom, 0px);
-            background-color: #eaeaea;
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            align-items: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 430px;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-around;
+            padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)) 8px;
+            box-shadow: 0 -2px 12px rgba(0,0,0,0.09);
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            z-index: 100;
         }
+
         .nav-item {
-            height: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 4px;
+            color: #4b5563;
+            font-size: 12px;
             cursor: pointer;
-            padding: 4px 2px;
-            color: #181818;
-            background-color: transparent;
-            transition: background-color 0.2s ease, color 0.2s ease;
+            font-weight: 600;
+            width: 24%;
+            padding: 4px 0;
+            border-radius: 12px;
+            transition: background-color 0.2s, transform 0.15s;
         }
-        .nav-label { font-size: 10px; font-weight: 600; text-align: center; line-height: 1.05; }
-        .nav-item.active { background-color: #141414; color: #8ad91c; }
-        .nav-item:first-child.active { border-top-right-radius: 22px; }
-        .nav-item:not(:first-child):not(:last-child).active { border-top-left-radius: 18px; border-top-right-radius: 18px; }
-        .nav-item:last-child.active { border-top-left-radius: 22px; }
 
-        @media (min-width: 500px) {
-            .nav-item:first-child.active { border-bottom-left-radius: 44px; }
-            .nav-item:last-child.active { border-bottom-right-radius: 44px; }
+        .nav-svg {
+            width: 28px;
+            height: 28px;
+            margin-bottom: 2px;
+            transition: transform 0.2s ease;
+        }
+
+        .nav-item.active {
+            color: #e60000;
+            background-color: #fff1f2;
+            font-weight: 700;
+        }
+
+        .nav-item.active .nav-svg {
+            transform: scale(1.1);
+        }
+
+        /* সাইডবার মেনু */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+            justify-content: center;
+        }
+
+        .sidebar-wrapper { width: 100%; max-width: 430px; position: relative; height: 100%; }
+
+        .sidebar {
+            width: 275px; height: 100%; background: #fff;
+            position: absolute; left: 0; top: 0; overflow-y: auto;
+            animation: slideIn 0.28s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        @keyframes slideIn { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+
+        .sidebar-header {
+            background: linear-gradient(135deg, #e60000, #006a4e);
+            color: white; padding: 22px 18px;
+        }
+
+        .sidebar-menu { list-style: none; padding: 8px 0; }
+        .sidebar-menu li {
+            padding: 11px 18px; display: flex; align-items: center; gap: 14px;
+            font-size: 14.5px; font-weight: 600; color: #333; cursor: pointer;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .sidebar-menu li i { width: 20px; color: #e60000; }
+
+        /* মেনুর নিচে ভাষা পরিবর্তন ও লগআউট */
+        .sidebar-footer {
+            padding: 12px 16px 20px 16px;
+            border-top: 1px solid #e5e7eb;
+            background: #f9fafb;
+        }
+
+        .lang-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .lang-label {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #374151;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-label i { color: #008000; }
+
+        .lang-switch {
+            display: flex;
+            background: #e5e7eb;
+            border-radius: 20px;
+            padding: 3px;
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            padding: 4px 11px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #4b5563;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active {
+            background: #e60000;
+            color: #ffffff;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 9px;
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
 
         /* 50 BDT VERIFICATION MODAL */
@@ -412,7 +782,7 @@
         .btn-blocked-logout { width: 100%; padding: 10px 0; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; background: transparent; color: #94a3b8; font-size: 12px; font-weight: 700; cursor: pointer; }
 
         /* Toast */
-        .toast { position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%) translateY(100px); background: #0f172a; color: #FFF; padding: 10px 18px; border-radius: 25px; font-size: 12px; font-weight: 600; transition: all 0.3s ease; z-index: 2500; opacity: 0; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.28); }
+        .toast { position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%) translateY(100px); background: #0f172a; color: #FFF; padding: 10px 18px; border-radius: 25px; font-size: 12px; font-weight: 600; transition: all 0.3s ease; z-index: 2500; opacity: 0; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,0.28); display: flex; align-items: center; gap: 7px; }
         .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
         .toast.success i { color: #10B981; }
         .toast.error i { color: #EF4444; }
@@ -426,7 +796,7 @@
         <span>রিফ্রেশ করা হচ্ছে...</span>
     </div>
 
-    <!-- 1. AUTH SCREEN -->
+    <!-- ================= 1. AUTH SCREEN ================= -->
     <div id="authScreen" class="auth-phone">
         <div class="auth-screen">
             <div class="auth-brand">
@@ -556,332 +926,395 @@
         </div>
     </div>
 
-    <!-- 2. NEW WALLET HOME SCREEN -->
+    <!-- ================= 2. NEW TAKA GOR DASHBOARD ================= -->
     <div id="mainWallet" class="wallet-wrapper">
-        <div class="phone-frame">
-            <!-- Header -->
+        <div class="app-container">
+            <!-- হেডার -->
             <div class="header">
-                <div class="user-info">
-                    <input type="file" id="avatarInput" accept="image/*" style="display: none;" />
-                    <label for="avatarInput" class="avatar" title="গ্যালারি থেকে প্রোফাইল ছবি পরিবর্তন করুন">
-                        <img id="profileImage" src="" alt="Profile Photo" />
-                        <svg id="defaultAvatarSvg" width="54" height="54" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="54" height="54" fill="#4ab51c"/>
-                            <path d="M8 54C9 42 17 38 27 38C37 38 45 42 46 54H8Z" fill="#17385c"/>
-                            <path d="M21 39L27 54L33 39H21Z" fill="#3a6b17"/>
-                            <path d="M17 40L23 50L20 54H13L17 40Z" fill="#214d7c"/>
-                            <path d="M37 40L31 50L34 54H41L37 40Z" fill="#214d7c"/>
-                            <rect x="22" y="32" width="10" height="9" rx="4" fill="#c9855d"/>
-                            <circle cx="17" cy="24" r="3.2" fill="#c9855d"/>
-                            <circle cx="37" cy="24" r="3.2" fill="#c9855d"/>
-                            <rect x="17.5" y="12" width="19" height="23" rx="9.5" fill="#d9966c"/>
-                            <path d="M17 21C16.5 14 20 8.5 27.5 8.5C34.5 8.5 37.5 13.5 37 21C35.5 16.5 32.5 15 27 15C21.5 15 18.5 17 17 21Z" fill="#1f1f24"/>
-                            <path d="M21 11C23 8 30 7 34 11C31 12 24 12 21 11Z" fill="#2d2d35"/>
-                            <path d="M20.5 19.5C21.8 18.7 23.5 18.8 24.5 19.4" stroke="#1f1f24" stroke-width="1.3" stroke-linecap="round"/>
-                            <path d="M29.5 19.4C30.5 18.8 32.2 18.7 33.5 19.5" stroke="#1f1f24" stroke-width="1.3" stroke-linecap="round"/>
-                            <circle cx="22.5" cy="21.5" r="1.2" fill="#1a1a1a"/>
-                            <circle cx="31.5" cy="21.5" r="1.2" fill="#1a1a1a"/>
-                            <path d="M27 21V25.5C27 26.2 26 26.5 25.5 26" stroke="#b3714b" stroke-width="1.2" stroke-linecap="round"/>
-                            <path d="M18 25.5C18.5 31.5 22 34.5 27 34.5C32 34.5 35.5 31.5 36 25.5C34.5 28 31 32 27 32C23 32 19.5 28 18 25.5Z" fill="#5e4334" opacity="0.35"/>
-                            <path d="M22.5 28C24.5 30.8 29.5 30.8 31.5 28H22.5Z" fill="#ffffff"/>
-                        </svg>
-                    </label>
+                <div class="top-bar">
+                    <div class="user-info">
+                        <i class="fa-solid fa-bars menu-btn" onclick="toggleSidebar()"></i>
 
-                    <!-- Name + Facebook-style Blue Verified Badge -->
-                    <div class="greeting-wrap">
-                        <span class="greeting" id="userGreeting">Hi, User</span>
-                        <span class="verified-blue-badge" id="headerVerifiedBadge" title="Verified Account">
-                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 2.2 L14.8 4.0 L18.1 3.6 L19.1 6.8 L21.8 8.5 L20.7 11.7 L21.8 14.9 L19.1 16.6 L18.1 19.8 L14.8 19.4 L12 21.2 L9.2 19.4 L5.9 19.8 L4.9 16.6 L2.2 14.9 L3.3 11.7 L2.2 8.5 L4.9 6.8 L5.9 3.6 L9.2 4.0 Z" fill="#1877F2" stroke="#1877F2" stroke-width="1.6" stroke-linejoin="round"/>
-                                <path d="M8.5 12.1L10.9 14.5L15.8 9.4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </span>
+                        <!-- প্রোফাইল ছবি (গ্যালারি থেকে পরিবর্তনযোগ্য) -->
+                        <input type="file" id="avatarInput" accept="image/*" style="display: none;" />
+                        <label for="avatarInput" class="avatar" title="প্রোফাইল ছবি পরিবর্তন করুন">
+                            <img id="profileImage" src="" alt="Profile Photo" />
+                            <span id="avatarInitial">U</span>
+                        </label>
+
+                        <div class="app-title">
+                            <div class="title-verified-row">
+                                <h2 id="userGreeting">Hi, User</h2>
+                                <span class="verified-blue-badge" id="headerVerifiedBadge" title="Verified Account">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                                        <path d="M12 2.2 L14.8 4.0 L18.1 3.6 L19.1 6.8 L21.8 8.5 L20.7 11.7 L21.8 14.9 L19.1 16.6 L18.1 19.8 L14.8 19.4 L12 21.2 L9.2 19.4 L5.9 19.8 L4.9 16.6 L2.2 14.9 L3.3 11.7 L2.2 8.5 L4.9 6.8 L5.9 3.6 L9.2 4.0 Z" fill="#1877F2" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+                                        <path d="M8.5 12.1L10.9 14.5L15.8 9.4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                            </div>
+                            <span class="sub-uid" id="headerSubUid">ID: ...</span>
+                        </div>
+                    </div>
+
+                    <div class="header-right">
+                        <button class="verify-pill-mini" id="verifyPillBtn" onclick="openVerifyModal()">Verify</button>
+                        <!-- আপনার notifications.html এবং লাইভ ব্যাজের সাথে যুক্ত -->
+                        <div class="notif-icon" onclick="openNotificationsPage()">
+                            <i class="fa-solid fa-bell"></i>
+                            <span class="notif-badge" id="notifBadgeCount">0</span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="header-actions">
-                    <button class="icon-btn" aria-label="Notifications" onclick="openNotificationsPage()">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1c1c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 8.5a6 6 0 1 0-12 0c0 6.5-2.5 8-2.5 8h17s-2.5-1.5-2.5-8"/>
-                            <path d="M10.3 19.5a2 2 0 0 0 3.4 0"/>
-                        </svg>
-                        <span class="notif-badge" id="notifBadgeCount">0</span>
-                    </button>
+                <!-- ছোট ব্যালেন্স ট্যাপ অপশন -->
+                <div class="balance-container">
+                    <div class="balance-pill" id="balanceBtn" onclick="toggleBalance()">
+                        <div class="taka-circle">৳</div>
+                        <div class="balance-text" id="balanceText" data-lang="balanceTap">ব্যালেন্স দেখুন</div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Evenly Distributed Main Wallet Content -->
-            <div class="wallet-content">
-                <!-- Center Radial Chart & 3D Dollar -->
-                <div class="chart-section">
-                    <svg viewBox="-8 0 336 274" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <g stroke="#6e7f52" stroke-width="2" stroke-linecap="round">
-                            <line x1="160" y1="28" x2="160" y2="7"/>
-                            <line x1="186" y1="32" x2="191" y2="17"/>
-                            <line x1="210" y1="42" x2="220" y2="27"/>
-                            <line x1="242" y1="70" x2="254" y2="59"/>
-                            <line x1="257" y1="112" x2="274" y2="109"/>
-                            <line x1="258" y1="132" x2="272" y2="132"/>
-                            <line x1="252" y1="161" x2="269" y2="168"/>
-                            <line x1="240" y1="186" x2="258" y2="201"/>
-                            <line x1="201" y1="224" x2="210" y2="242"/>
-                            <line x1="181" y1="230" x2="185" y2="244"/>
-                            <line x1="160" y1="232" x2="160" y2="253"/>
-                            <line x1="139" y1="230" x2="134" y2="249"/>
-                            <line x1="119" y1="224" x2="108" y2="244"/>
-                            <line x1="100" y1="214" x2="88" y2="230"/>
-                            <line x1="87" y1="202" x2="78" y2="211"/>
-                            <line x1="65" y1="160" x2="48" y2="168"/>
-                            <line x1="63" y1="107" x2="40" y2="100"/>
-                            <line x1="74" y1="78" x2="54" y2="63"/>
-                            <line x1="94" y1="54" x2="77" y2="33"/>
-                            <line x1="118" y1="39" x2="112" y2="25"/>
-                            <line x1="139" y1="32" x2="136" y2="19"/>
-                        </g>
+            <!-- চলমান নোটিশ বার -->
+            <div class="notice-bar">
+                <svg width="22" height="22" viewBox="0 0 64 64">
+                    <path d="M12 26h10l22-12v36L22 38H12a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4z" fill="#e60000"/>
+                    <path d="M44 14l6-3v42l-6-3z" fill="#ffcc00"/>
+                    <path d="M16 38l4 14h6l-4-14z" fill="#374151"/>
+                </svg>
+                <marquee behavior="scroll" direction="left" id="marqueeText">
+                    স্বাগতম! রিচার্জ, ক্যাশ ভিডিও, স্পিন, লটারি এবং আমাদের Shop থেকে প্রোডাক্ট বেচাকেনা করে আয় করুন। যেকোনো সমস্যায় সার্ভিসে যোগাযোগ করুন।
+                </marquee>
+            </div>
 
-                        <path d="M 175 47.3 A 86 86 0 0 1 245.9 136.5" stroke="#36a818" stroke-width="3.8" stroke-linecap="round"/>
-                        <path d="M 245.1 144.0 A 86 86 0 0 1 122.3 209.3" stroke="#e63900" stroke-width="3.8" stroke-linecap="round"/>
-                        <path d="M 114.4 204.9 A 86 86 0 0 1 166.0 46.2" stroke="#c900b8" stroke-width="3.8" stroke-linecap="round"/>
-
-                        <!-- Center 3D Dollar Sign -->
-                        <g transform="translate(160, 133)">
-                            <g transform="translate(-8, 4)" fill="#5b7a12" stroke="#425b09" stroke-width="1.5" stroke-linejoin="round">
-                                <rect x="-5" y="-56" width="10" height="112" rx="4"/>
-                                <path d="M 24 -25 C 24 -39 13 -46 0 -46 C -15 -46 -26 -37 -26 -24 C -26 -10 -15 -4 1 1 C 14 5 20 10 20 19 C 20 28 12 34 0 34 C -10 34 -18 29 -21 21 C -16 22 -12 18 -12 13 C -12 7 -17 4 -22 4 C -28 4 -32 9 -32 16 C -32 33 -17 45 1 45 C 20 45 33 34 33 18 C 33 2 21 -6 4 -11 C -9 -15 -14 -19 -14 -26 C -14 -33 -8 -37 0 -37 C 8 -37 14 -33 16 -27 C 13 -27 11 -24 11 -20 C 11 -15 15 -12 19 -12 C 23 -12 24 -18 24 -25 Z"/>
-                            </g>
-                            <g transform="translate(-4, 2)" fill="#709915" stroke="#425b09" stroke-width="1.2" stroke-linejoin="round">
-                                <rect x="-5" y="-56" width="10" height="112" rx="4"/>
-                                <path d="M 24 -25 C 24 -39 13 -46 0 -46 C -15 -46 -26 -37 -26 -24 C -26 -10 -15 -4 1 1 C 14 5 20 10 20 19 C 20 28 12 34 0 34 C -10 34 -18 29 -21 21 C -16 22 -12 18 -12 13 C -12 7 -17 4 -22 4 C -28 4 -32 9 -32 16 C -32 33 -17 45 1 45 C 20 45 33 34 33 18 C 33 2 21 -6 4 -11 C -9 -15 -14 -19 -14 -26 C -14 -33 -8 -37 0 -37 C 8 -37 14 -33 16 -27 C 13 -27 11 -24 11 -20 C 11 -15 15 -12 19 -12 C 23 -12 24 -18 24 -25 Z"/>
-                            </g>
-                            <g fill="#92de1a" stroke="#3e5907" stroke-width="1.6" stroke-linejoin="round">
-                                <rect x="-5" y="-56" width="10" height="112" rx="4"/>
-                                <path d="M 24 -25 C 24 -39 13 -46 0 -46 C -15 -46 -26 -37 -26 -24 C -26 -10 -15 -4 1 1 C 14 5 20 10 20 19 C 20 28 12 34 0 34 C -10 34 -18 29 -21 21 C -16 22 -12 18 -12 13 C -12 7 -17 4 -22 4 C -28 4 -32 9 -32 16 C -32 33 -17 45 1 45 C 20 45 33 34 33 18 C 33 2 21 -6 4 -11 C -9 -15 -14 -19 -14 -26 C -14 -33 -8 -37 0 -37 C 8 -37 14 -33 16 -27 C 13 -27 11 -24 11 -20 C 11 -15 15 -12 19 -12 C 23 -12 24 -18 24 -25 Z"/>
-                            </g>
-                        </g>
-
-                        <!-- 1. Green Badge: Job Reward -->
-                        <g class="chart-clickable" onclick="window.location.href='dashboard.html'">
-                            <g transform="translate(221, 71)">
-                                <circle cx="0" cy="0" r="22" fill="#36a818" stroke="#f3f3f3" stroke-width="1.5"/>
-                                <g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="-8.5" y="-4" width="17" height="11.5" rx="2"/>
-                                    <path d="M-4 -4V-6.5A1.5 1.5 0 0 1 -2.5 -8H2.5A1.5 1.5 0 0 1 4 -6.5V-4"/>
-                                    <path d="M-8.5 0.5H8.5"/>
-                                    <circle cx="0" cy="2" r="1.1" fill="#ffffff" stroke="none"/>
-                                </g>
-                            </g>
-                            <text x="249" y="80" class="chart-label">Job Reward</text>
-                            <text x="249" y="98" id="jobRewardAmount" class="chart-number">0$</text>
-                        </g>
-
-                        <!-- 2. Orange-Red Badge: Refer Bonus & Commission -->
-                        <g class="chart-clickable" onclick="window.location.href='refer.html'">
-                            <g transform="translate(206, 205)">
-                                <circle cx="0" cy="0" r="22" fill="#e63900" stroke="#f3f3f3" stroke-width="1.5"/>
-                                <g fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="-2.5" cy="-3.5" r="3.2"/>
-                                    <path d="M-8.5 7.5C-8.5 4.2 -5.8 2 -2.5 2C0.8 2 3.5 4.2 3.5 7.5"/>
-                                    <line x1="6.8" y1="-2.5" x2="6.8" y2="2.5"/>
-                                    <line x1="4.3" y1="0" x2="9.3" y2="0"/>
-                                </g>
-                            </g>
-                            <text x="234" y="218" class="chart-label">Refer Bonus</text>
-                            <text x="234" y="229" class="chart-sublabel">&amp; Commission</text>
-                            <text x="234" y="247" id="referBonusAmount" class="chart-number">0$</text>
-                        </g>
-
-                        <!-- 3. Magenta Badge: Withdraw -->
-                        <g class="chart-clickable" onclick="handleSecureNav('withdraw.html')">
-                            <g transform="translate(75, 141)">
-                                <circle cx="0" cy="0" r="22" fill="#c900b8" stroke="#f3f3f3" stroke-width="1.5"/>
-                                <g transform="translate(-13.6, -13.2) scale(0.85)">
-                                    <line x1="14.2" y1="5.0" x2="14.2" y2="8.2" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
-                                    <line x1="17.0" y1="3.8" x2="17.0" y2="7.6" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
-                                    <line x1="19.8" y1="2.6" x2="19.8" y2="7.0" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
-                                    <circle cx="17" cy="14.2" r="5.4" fill="#ffffff"/>
-                                    <path d="M 17 10.6 V 17.8 M 18.8 12.4 C 18.8 11.5 17.9 11.1 17 11.1 C 15.8 11.1 15.1 11.8 15.1 12.7 C 15.1 13.7 16.1 14.0 17.1 14.3 C 18.1 14.6 18.9 15.0 18.9 15.9 C 18.9 16.8 18.0 17.3 17 17.3 C 15.9 17.3 15.1 16.7 15.0 15.9" fill="none" stroke="#c900b8" stroke-width="1.45" stroke-linecap="round"/>
-                                    <path d="M 7.2 21.8 C 10.5 20.2 13.5 20.6 15.8 21.8 L 26.0 18.0 C 27.0 17.6 27.8 18.5 27.1 19.5 C 25.0 22.5 20.8 26.2 16.2 27.6 C 13.8 28.2 10.5 28.0 7.2 28.0 Z" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-                                    <path d="M 14.8 21.3 C 16.8 22.6 19.4 22.6 21.4 21.2" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
-                                    <rect x="4.0" y="21.0" width="3.2" height="7.4" rx="1.0" fill="none" stroke="#ffffff" stroke-width="1.8"/>
-                                </g>
-                            </g>
-                            <text x="42" y="183" text-anchor="middle" class="chart-label">Withdraw</text>
-                            <text x="42" y="201" text-anchor="middle" id="withdrawAmount" class="chart-number">0$</text>
-                        </g>
+            <!-- ১. ডিপোজিট, উইথড্র, সার্ভিস ও কাজের নিয়ম -->
+            <div class="section-header">
+                <div class="section-title" data-lang="secTransactions">💳 লেনদেন ও সাপোর্ট</div>
+            </div>
+            <div class="grid-menu grid-4">
+                <div class="card" onclick="window.location.href='deposit.html'">
+                    <svg class="svg-icon" viewBox="0 0 64 64">
+                        <rect x="8" y="16" width="44" height="34" rx="6" fill="#10b981"/>
+                        <rect x="8" y="22" width="44" height="8" fill="#047857"/>
+                        <rect x="34" y="28" width="20" height="12" rx="4" fill="#fbbf24"/>
+                        <circle cx="40" cy="34" r="2.5" fill="#fff"/>
+                        <circle cx="48" cy="16" r="10" fill="#2563eb"/>
+                        <path d="M48 11v10M43 16h10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
                     </svg>
+                    <p data-lang="deposit">ডিপোজিট</p>
                 </div>
 
-                <!-- Balance Details -->
-                <div class="balance-section">
-                    <div class="balance-label">Total Balance</div>
-                    <div class="balance-amount" id="totalBalanceAmount">0.00$</div>
-                    <div class="balance-divider"></div>
-                    <div class="hold-label">Today Earn</div>
-                    <div class="hold-badge" id="todayEarnAmount">$0.00</div>
+                <div class="card" onclick="handleSecureNav('withdraw.html')">
+                    <svg class="svg-icon" viewBox="0 0 64 64">
+                        <rect x="10" y="18" width="44" height="28" rx="4" fill="#22c55e"/>
+                        <rect x="14" y="22" width="36" height="20" rx="2" fill="#86efac"/>
+                        <circle cx="32" cy="32" r="7" fill="#16a34a"/>
+                        <text x="32" y="36" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">৳</text>
+                        <circle cx="48" cy="46" r="10" fill="#ef4444"/>
+                        <path d="M48 41v10M44 47l4 4 4-4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <p data-lang="withdraw">উইথড্র</p>
                 </div>
 
-                <!-- Larger Action Cards -->
-                <div class="actions-row">
-                    <!-- 1. Deposit -->
-                    <div class="action-item" data-href="deposit.html">
-                        <div class="action-icon-wrap">
-                            <svg width="33" height="31" viewBox="2 2 28 27" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <mask id="dep-back-mask">
-                                        <rect x="0" y="0" width="32" height="32" fill="#ffffff"/>
-                                        <g transform="translate(20.2, 15.0) rotate(-26)">
-                                            <rect x="-8.5" y="-4.5" width="17" height="9" rx="1" fill="#000000" stroke="#000000" stroke-width="2.2"/>
-                                        </g>
-                                        <path d="M 5.2 24.8 L 5.2 20.5 C 5.2 18.8 4.4 17.5 4.4 16.0 C 4.4 14.5 5.8 13.5 7.0 11.8 C 7.7 10.8 8.0 9.2 8.7 9.1 C 9.3 9.0 9.5 10.6 9.5 13.5 L 9.5 15.6 C 9.5 17.0 10.6 17.6 11.8 17.6 C 12.7 17.6 13.1 17.0 13.5 15.8 C 14.0 14.3 14.8 13.5 15.7 13.8 C 16.6 14.1 16.5 15.4 15.8 17.5 C 14.8 20.4 13.8 22.3 12.4 24.8 Z" fill="#000000" stroke="#000000" stroke-width="2.2" stroke-linejoin="round"/>
-                                    </mask>
-                                    <mask id="dep-front-mask">
-                                        <rect x="0" y="0" width="32" height="32" fill="#ffffff"/>
-                                        <path d="M 5.2 24.8 L 5.2 20.5 C 5.2 18.8 4.4 17.5 4.4 16.0 C 4.4 14.5 5.8 13.5 7.0 11.8 C 7.7 10.8 8.0 9.2 8.7 9.1 C 9.3 9.0 9.5 10.6 9.5 13.5 L 9.5 15.6 C 9.5 17.0 10.6 17.6 11.8 17.6 C 12.7 17.6 13.1 17.0 13.5 15.8 C 14.0 14.3 14.8 13.5 15.7 13.8 C 16.6 14.1 16.5 15.4 15.8 17.5 C 14.8 20.4 13.8 22.3 12.4 24.8 Z" fill="#000000" stroke="#000000" stroke-width="2.2" stroke-linejoin="round"/>
-                                    </mask>
-                                </defs>
-                                <g mask="url(#dep-back-mask)">
-                                    <g transform="translate(16.2, 11.0) rotate(-26)">
-                                        <rect x="-8" y="-4" width="16" height="8" rx="1" fill="#ff3b47"/>
-                                    </g>
-                                </g>
-                                <g mask="url(#dep-front-mask)">
-                                    <g transform="translate(20.2, 15.0) rotate(-26)">
-                                        <rect x="-8.5" y="-4.5" width="17" height="9" rx="1" fill="#ff3b47"/>
-                                        <path d="M 0 -2.6 V 2.6 M 1.5 -1.4 C 1.5 -2.0 0.8 -2.3 0 -2.3 C -0.9 -2.3 -1.5 -1.7 -1.5 -1.1 C -1.5 -0.4 -0.6 -0.1 0.2 0.1 C 1.0 0.4 1.6 0.7 1.6 1.3 C 1.6 2.0 0.9 2.3 0 2.3 C -0.8 2.3 -1.5 1.9 -1.6 1.3" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
-                                        <circle cx="5.4" cy="0" r="0.85" fill="#ffffff"/>
-                                    </g>
-                                </g>
-                                <path d="M 5.2 24.8 L 5.2 20.5 C 5.2 18.8 4.4 17.5 4.4 16.0 C 4.4 14.5 5.8 13.5 7.0 11.8 C 7.7 10.8 8.0 9.2 8.7 9.1 C 9.3 9.0 9.5 10.6 9.5 13.5 L 9.5 15.6 C 9.5 17.0 10.6 17.6 11.8 17.6 C 12.7 17.6 13.1 17.0 13.5 15.8 C 14.0 14.3 14.8 13.5 15.7 13.8 C 16.6 14.1 16.5 15.4 15.8 17.5 C 14.8 20.4 13.8 22.3 12.4 24.8 Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
-                                <rect x="4.5" y="24.8" width="8.6" height="3.8" rx="1" fill="none" stroke="currentColor" stroke-width="1.65"/>
-                            </svg>
-                        </div>
-                        <span class="action-label">Deposit</span>
-                    </div>
+                <div class="card" onclick="window.location.href='support.html'">
+                    <svg class="svg-icon" viewBox="0 0 64 64">
+                        <circle cx="32" cy="32" r="26" fill="#e0f2fe"/>
+                        <path d="M16 32a16 16 0 0 1 32 0" stroke="#0284c7" stroke-width="4" fill="none"/>
+                        <rect x="12" y="28" width="7" height="14" rx="3" fill="#2563eb"/>
+                        <rect x="45" y="28" width="7" height="14" rx="3" fill="#2563eb"/>
+                        <circle cx="32" cy="32" r="10" fill="#fed7aa"/>
+                        <path d="M22 49c0-5 4-8 10-8s10 3 10 8" fill="#0284c7"/>
+                        <path d="M48 40c0 5-5 7-12 7" stroke="#1e293b" stroke-width="2" fill="none"/>
+                        <circle cx="34" cy="47" r="2.5" fill="#ef4444"/>
+                    </svg>
+                    <p data-lang="service">সার্ভিস</p>
+                </div>
 
-                    <!-- 2. Withdraw -->
-                    <div class="action-item" data-secure-href="withdraw.html">
-                        <div class="action-icon-wrap">
-                            <svg width="33" height="31" viewBox="2 2 28 27" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <line x1="14.2" y1="5.0" x2="14.2" y2="8.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                                <line x1="17.0" y1="3.8" x2="17.0" y2="7.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                                <line x1="19.8" y1="2.6" x2="19.8" y2="7.0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                                <circle cx="17" cy="14.2" r="5.4" fill="#ff3b47"/>
-                                <path d="M 17 10.6 V 17.8 M 18.8 12.4 C 18.8 11.5 17.9 11.1 17 11.1 C 15.8 11.1 15.1 11.8 15.1 12.7 C 15.1 13.7 16.1 14.0 17.1 14.3 C 18.1 14.6 18.9 15.0 18.9 15.9 C 18.9 16.8 18.0 17.3 17 17.3 C 15.9 17.3 15.1 16.7 15.0 15.9" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round"/>
-                                <path d="M 7.2 21.8 C 10.5 20.2 13.5 20.6 15.8 21.8 L 26.0 18.0 C 27.0 17.6 27.8 18.5 27.1 19.5 C 25.0 22.5 20.8 26.2 16.2 27.6 C 13.8 28.2 10.5 28.0 7.2 28.0 Z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
-                                <path d="M 14.8 21.3 C 16.8 22.6 19.4 22.6 21.4 21.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                                <rect x="4.0" y="21.0" width="3.2" height="7.4" rx="1.0" fill="none" stroke="currentColor" stroke-width="1.65"/>
-                            </svg>
-                        </div>
-                        <span class="action-label">Withdraw</span>
-                    </div>
+                <div class="card" onclick="showAction('rules')">
+                    <svg class="svg-icon" viewBox="0 0 64 64">
+                        <path d="M14 26h10l24-13v38L24 38H14a5 5 0 0 1-5-5v-2a5 5 0 0 1 5-5z" fill="#ef4444"/>
+                        <ellipse cx="48" cy="32" rx="5" ry="19" fill="#fbbf24"/>
+                        <ellipse cx="48" cy="32" rx="2.5" ry="13" fill="#ffffff"/>
+                        <path d="M18 38l4 15h7l-5-15z" fill="#4b5563"/>
+                        <rect x="9" y="27" width="7" height="10" rx="2" fill="#f59e0b"/>
+                    </svg>
+                    <p data-lang="rules">কাজের নিয়ম</p>
+                </div>
+            </div>
 
-                    <!-- 3. Lottery -->
-                    <div class="action-item" data-href="lucky.html">
-                        <div class="action-icon-wrap">
-                            <svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M7 4h10v6a5 5 0 0 1-10 0V4Z"/>
-                                <path d="M7 6H4.5A1.5 1.5 0 0 0 3 7.5v1A3.5 3.5 0 0 0 6.5 12H7"/>
-                                <path d="M17 6h2.5A1.5 1.5 0 0 1 21 7.5v1A3.5 3.5 0 0 1 17.5 12H17"/>
-                                <line x1="12" y1="15" x2="12" y2="19"/>
-                                <path d="M8 19.5h8"/>
-                            </svg>
-                        </div>
-                        <span class="action-label">Lottery</span>
-                    </div>
+            <!-- আকর্ষণীয় ও স্লিম ৪ ধাপের রেফার বোনাস মিশন -->
+            <div class="refer-mission-card">
+                <div class="refer-header">
+                    <svg width="24" height="24" viewBox="0 0 64 64">
+                        <circle cx="32" cy="32" r="28" fill="#fef08a"/>
+                        <rect x="14" y="28" width="36" height="24" rx="3" fill="#ef4444"/>
+                        <rect x="11" y="22" width="42" height="8" rx="2" fill="#dc2626"/>
+                        <rect x="28" y="22" width="8" height="30" fill="#fbbf24"/>
+                        <path d="M32 22c-5-8-13-7-11-1 1 3 11 1 11 1zm0 0c5-8 13-7 11-1-1 3-11 1-11 1z" fill="#fbbf24"/>
+                    </svg>
+                    <div class="refer-title" data-lang="referTitle">রেফার বোনাস মিশন</div>
+                </div>
 
-                    <!-- 4. Spin -->
-                    <div class="action-item" data-toast="Coming Soon! স্পিন অপশনটি শীঘ্রই আসছে।">
-                        <div class="action-icon-wrap">
-                            <svg width="36" height="36" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M 11.5 22.5 C 11.5 25.5 9.0 27.0 7.0 27.5 H 25.0 C 23.0 27.0 20.5 25.5 20.5 22.5 Z" fill="#d88f56"/>
-                                <rect x="7.0" y="27.2" width="18.0" height="1.8" rx="0.7" fill="#c2743c"/>
-                                <rect x="5.0" y="29.0" width="22.0" height="2.0" rx="1.0" fill="#edb382"/>
-                                <circle cx="16" cy="13.5" r="11.5" fill="#ffd217" stroke="#c86d10" stroke-width="1.1"/>
-                                <g stroke="#ffffff" stroke-width="0.9" stroke-linejoin="round">
-                                    <path d="M 16 13.5 L 16 5.1 A 8.4 8.4 0 0 1 21.94 7.56 Z" fill="#1e96fc"/>
-                                    <path d="M 16 13.5 L 21.94 7.56 A 8.4 8.4 0 0 1 24.4 13.5 Z" fill="#f01e1e"/>
-                                    <path d="M 16 13.5 L 24.4 13.5 A 8.4 8.4 0 0 1 21.94 19.44 Z" fill="#0cc91e"/>
-                                    <path d="M 16 13.5 L 21.94 19.44 A 8.4 8.4 0 0 1 16 21.9 Z" fill="#c44dff"/>
-                                    <path d="M 16 13.5 L 16 21.9 A 8.4 8.4 0 0 1 10.06 19.44 Z" fill="#1e96fc"/>
-                                    <path d="M 16 13.5 L 10.06 19.44 A 8.4 8.4 0 0 1 7.6 13.5 Z" fill="#f01e1e"/>
-                                    <path d="M 16 13.5 L 7.6 13.5 A 8.4 8.4 0 0 1 10.06 7.56 Z" fill="#0cc91e"/>
-                                    <path d="M 16 13.5 L 10.06 7.56 A 8.4 8.4 0 0 1 16 5.1 Z" fill="#c44dff"/>
-                                </g>
-                                <circle cx="16" cy="13.5" r="8.4" fill="none" stroke="#ffffff" stroke-width="1.0"/>
-                                <g fill="#ffffff">
-                                    <circle cx="16.0" cy="3.5" r="1.05"/>
-                                    <circle cx="23.07" cy="6.43" r="1.05"/>
-                                    <circle cx="26.0" cy="13.5" r="1.05"/>
-                                    <circle cx="23.07" cy="20.57" r="1.05"/>
-                                    <circle cx="16.0" cy="23.5" r="1.05"/>
-                                    <circle cx="8.93" cy="20.57" r="1.05"/>
-                                    <circle cx="6.0" cy="13.5" r="1.05"/>
-                                    <circle cx="8.93" cy="6.43" r="1.05"/>
-                                </g>
-                                <polygon points="16,6.8 14.3,10.0 17.7,10.0" fill="#ffd217" stroke="#ffffff" stroke-width="0.7" stroke-linejoin="round"/>
-                                <circle cx="16" cy="13.5" r="4.2" fill="#ffd217" stroke="#ffffff" stroke-width="0.9"/>
-                                <circle cx="16" cy="13.5" r="3.0" fill="#ef1919"/>
-                                <circle cx="16" cy="13.5" r="0.9" fill="#ffd217"/>
-                            </svg>
+                <div class="stepper-wrapper">
+                    <div class="stepper-line-bg"></div>
+                    <div class="stepper-line-yellow" id="referYellowLine"></div>
+                    <div class="stepper-line-green" id="referGreenLine"></div>
+
+                    <div class="stepper-grid">
+                        <div class="step-item" id="step-0" onclick="claimReferStep(0)">
+                            <span class="step-reward" data-lang="reward1">৳১০০</span>
+                            <div class="step-circle" id="circle-0"></div>
+                            <span class="step-req" data-lang="step1Req">৫ রেফার</span>
+                            <span class="step-status" id="status-0">লক</span>
                         </div>
-                        <span class="action-label">Spin</span>
+
+                        <div class="step-item" id="step-1" onclick="claimReferStep(1)">
+                            <span class="step-reward" data-lang="reward2">৳২০০</span>
+                            <div class="step-circle" id="circle-1"></div>
+                            <span class="step-req" data-lang="step2Req">১০ রেফার</span>
+                            <span class="step-status" id="status-1">লক</span>
+                        </div>
+
+                        <div class="step-item" id="step-2" onclick="claimReferStep(2)">
+                            <span class="step-reward" data-lang="reward3">৳৩০০</span>
+                            <div class="step-circle" id="circle-2"></div>
+                            <span class="step-req" data-lang="step3Req">১৫ রেফার</span>
+                            <span class="step-status" id="status-2">লক</span>
+                        </div>
+
+                        <div class="step-item" id="step-3" onclick="claimReferStep(3)">
+                            <span class="step-reward" data-lang="reward4">৳৪০০</span>
+                            <div class="step-circle" id="circle-3"></div>
+                            <span class="step-req" data-lang="step4Req">২০ রেফার</span>
+                            <span class="step-status" id="status-3">লক</span>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Bottom Navigation -->
+            <!-- ২. রিচার্জ, ক্যাশ ভিডিও ও ক্যাশ বিডি -->
+            <div class="section-header">
+                <div class="section-title" data-lang="secRechargeVideo">📱 রিচার্জ ও ভিডিও</div>
+                <span class="see-all" data-lang="seeAll" onclick="window.location.href='dashboard.html'">সব দেখুন</span>
+            </div>
+            <div class="grid-menu">
+                <div class="card" onclick="showAction('recharge')">
+                    <svg class="svg-icon" viewBox="0 0 64 64">
+                        <circle cx="32" cy="32" r="26" fill="#dbeafe"/>
+                        <rect x="20" y="10" width="24" height="44" rx="4" fill="#1e293b"/>
+                        <rect x="22" y="14" width="20" height="34" rx="2" fill="#38bdf8"/>
+                        <polygon points="34,19 26,31 32,31 30,42 38,29 32,29" fill="#facc15"/>
+                        <circle cx="46" cy="46" r="10" fill="#22c55e" stroke="#ffffff" stroke-width="2"/>
+                        <text x="46" y="50" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">৳</text>
+                    </svg>
+                    <p data-lang="recharge">রিচার্জ</p>
+                </div>
+
+                <div class="card" onclick="handleSecureNav('dashboard.html')">
+                    <svg class="svg-icon" viewBox="0 0 64 64">
+                        <rect x="10" y="20" width="44" height="30" rx="5" fill="#1e293b"/>
+                        <rect x="10" y="12" width="44" height="10" rx="2" fill="#3b82f6"/>
+                        <path d="M16 12l6 10M28 12l6 10M40 12l6 10" stroke="#fff" stroke-width="3"/>
+                        <circle cx="32" cy="36" r="9" fill="#22c55e"/>
+                        <polygon points="30,31 30,41 37,36" fill="#fff"/>
+                    </svg>
+                    <p data-lang="cashVideo">ক্যাশ ভিডিও</p>
+                </div>
+
+                <div class="card" onclick="handleSecureNav('dashboard.html')">
+                    <svg class="svg-icon" viewBox="0 0 64 64">
+                        <rect x="8" y="14" width="48" height="36" rx="6" fill="#006a4e"/>
+                        <circle cx="30" cy="32" r="11" fill="#f42a41"/>
+                        <text x="30" y="36" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">৳</text>
+                        <circle cx="48" cy="44" r="9" fill="#fbbf24" stroke="#fff" stroke-width="1.5"/>
+                        <text x="48" y="47" text-anchor="middle" fill="#78350f" font-size="8" font-weight="bold">BD</text>
+                    </svg>
+                    <p data-lang="cashBd">ক্যাশ বিডি</p>
+                </div>
+            </div>
+
+            <!-- ৩. আমার জব -->
+            <div class="section-header">
+                <div class="section-title" data-lang="secMyJobs">📋 আমার জব</div>
+                <span class="see-all" data-lang="seeAll" onclick="window.location.href='dashboard.html'">সব দেখুন</span>
+            </div>
+            <div class="grid-menu">
+                <div class="card" onclick="showToast('Coming Soon! স্পিন অপশনটি শীঘ্রই আসছে।', 'info')">
+                    <svg class="svg-icon" viewBox="0 0 64 64">
+                        <circle cx="32" cy="33" r="24" fill="#1e3a8a"/>
+                        <path d="M32 33 L32 12 A21 21 0 0 1 47 18 Z" fill="#06b6d4"/>
+                        <path d="M32 33 L47 18 A21 21 0 0 1 53 33 Z" fill="#3b82f6"/>
+                        <path d="M32 33 L53 33 A21 21 0 0 1 47 48 Z" fill="#ef4444"/>
+                        <path d="M32 33 L47 48 A21 21 0 0 1 32 54 Z" fill="#14b8a6"/>
+                        <path d="M32 33 L32 54 A21 21 0 0 1 17 48 Z" fill="#f97316"/>
+                        <path d="M32 33 L17 48 A21 21 0 0 1 11 33 Z" fill="#ef4444"/>
+                        <path d="M32 33 L11 33 A21 21 0 0 1 17 18 Z" fill="#22d3ee"/>
+                        <path d="M32 33 L17 18 A21 21 0 0 1 32 12 Z" fill="#f59e0b"/>
+                        <circle cx="32" cy="33" r="5" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+                        <polygon points="32,12 28,5 36,5" fill="#ef4444"/>
+                    </svg>
+                    <p data-lang="spinEarn">স্পিন করে টাকা</p>
+                </div>
+
+                <div class="card" onclick="window.location.href='lucky.html'">
+                    <svg class="svg-icon" viewBox="0 0 64 64">
+                        <circle cx="32" cy="32" r="26" fill="#fef08a"/>
+                        <g transform="rotate(-12 32 32)">
+                            <rect x="12" y="20" width="40" height="24" rx="4" fill="#f97316"/>
+                            <circle cx="12" cy="32" r="4" fill="#fef08a"/>
+                            <circle cx="52" cy="32" r="4" fill="#fef08a"/>
+                            <rect x="18" y="24" width="28" height="16" rx="2" fill="#fed7aa" stroke="#ea580c" stroke-dasharray="3,2"/>
+                            <text x="32" y="35" text-anchor="middle" fill="#c2410c" font-size="10" font-weight="bold">777</text>
+                        </g>
+                        <polygon points="48,10 50,15 55,15 51,18 52,23 48,20 44,23 45,18 41,15 46,15" fill="#eab308"/>
+                    </svg>
+                    <p data-lang="lottery">লটারি</p>
+                </div>
+
+                <div class="card" onclick="showAction('leaderboard')">
+                    <svg class="svg-icon" viewBox="0 0 64 64">
+                        <circle cx="32" cy="32" r="25" fill="#fef08a"/>
+                        <circle cx="18" cy="33" r="4.5" fill="#fca5a5"/>
+                        <path d="M11 49c0-6 3-10 7-10s7 4 7 10z" fill="#ec4899"/>
+                        <circle cx="46" cy="33" r="4.5" fill="#fdba74"/>
+                        <path d="M39 49c0-6 3-10 7-10s7 4 7 10z" fill="#3b82f6"/>
+                        <circle cx="32" cy="23" r="5.5" fill="#fed7aa"/>
+                        <path d="M23 48c0-9 4-14 9-14s9 5 9 14z" fill="#4f46e5"/>
+                        <path d="M20 20l5 12M44 20l-5 12" stroke="#4f46e5" stroke-width="4" stroke-linecap="round"/>
+                        <polygon points="32,8 34,13 39,13 35,16 36,21 32,18 28,21 29,16 25,13 30,13" fill="#eab308"/>
+                    </svg>
+                    <p data-lang="leaderboard">লিডারবোর্ড</p>
+                </div>
+            </div>
+
+            <!-- ৪. স্যালারি, টেলিগ্রাম গ্রুপ জয়েন ও Shop -->
+            <div class="section-header">
+                <div class="section-title" data-lang="secSalaryShop">🛍️ স্যালারি ও শপ</div>
+            </div>
+            <div class="grid-menu">
+                <div class="card" onclick="showAction('salary')">
+                    <svg class="svg-icon" viewBox="0 0 64 64">
+                        <circle cx="32" cy="32" r="26" fill="#dcfce7"/>
+                        <rect x="14" y="20" width="36" height="26" rx="4" fill="#16a34a"/>
+                        <path d="M14 23l18 13 18-13" fill="#22c55e"/>
+                        <circle cx="32" cy="24" r="10" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/>
+                        <text x="32" y="28" text-anchor="middle" fill="#78350f" font-size="11" font-weight="bold">৳</text>
+                    </svg>
+                    <p data-lang="salary">স্যালারি</p>
+                </div>
+
+                <!-- এখানে আপনার টেলিগ্রাম গ্রুপের লিংক দিতে পারেন -->
+                <div class="card" onclick="showAction('telegram')">
+                    <svg class="svg-icon" viewBox="0 0 64 64">
+                        <circle cx="32" cy="32" r="26" fill="#229ED9"/>
+                        <path d="M15.5 31.5l29-11.5c1.3-.5 2.5.3 2.1 2.2l-4.9 23.2c-.3 1.6-1.3 2-2.7 1.2l-7.5-5.5-3.6 3.5c-.4.4-.7.7-1.5.7l.5-7.6 13.9-12.5c.6-.5-.1-.8-.9-.3L22.7 35.6l-7.4-2.3c-1.6-.5-1.6-1.6.2-1.8z" fill="#ffffff"/>
+                    </svg>
+                    <p data-lang="telegram">টেলিগ্রাম গ্রুপ জয়েন</p>
+                </div>
+
+                <!-- এখানে আপনার shop.html পেজ তৈরি করে লিংক দিতে পারেন -->
+                <div class="card" onclick="showAction('shop')">
+                    <svg class="svg-icon" viewBox="0 0 64 64">
+                        <circle cx="32" cy="32" r="26" fill="#ffedd5"/>
+                        <rect x="14" y="28" width="36" height="22" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+                        <path d="M10 28l4-12h36l4 12z" fill="#ef4444"/>
+                        <path d="M19 16l-2 12h8l1-12z" fill="#ffffff"/>
+                        <path d="M35 16l1 12h8l-2-12z" fill="#ffffff"/>
+                        <path d="M10 28a4.4 4.4 0 0 0 8.8 0 4.4 4.4 0 0 0 8.8 0 4.4 4.4 0 0 0 8.8 0 4.4 4.4 0 0 0 8.8 0 4.4 4.4 0 0 0 8.8 0" fill="#dc2626"/>
+                        <rect x="19" y="34" width="12" height="16" rx="1" fill="#3b82f6"/>
+                        <rect x="35" y="34" width="10" height="9" rx="1" fill="#bae6fd"/>
+                        <circle cx="28" cy="42" r="1.2" fill="#facc15"/>
+                    </svg>
+                    <p data-lang="shop">Shop</p>
+                </div>
+            </div>
+
+            <!-- ফুটার বটম নেভিগেশন মেনু বার -->
             <div class="bottom-nav">
-                <!-- 1. Wallet -->
-                <div class="nav-item active" data-href="index.html">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4.5 7.5V5.8A1.8 1.8 0 0 1 6.3 4H17a1.5 1.5 0 0 1 1.5 1.5v2"/>
-                        <rect x="3.5" y="7.5" width="17" height="12.5" rx="2.2"/>
-                        <path d="M15.5 11.8H21v4h-5.5a2 2 0 0 1 0-4Z"/>
-                        <circle cx="16" cy="13.8" r="0.8" fill="currentColor" stroke="none"/>
+                <div class="nav-item active" onclick="setActiveNav(this, 'home')">
+                    <svg class="nav-svg" viewBox="0 0 64 64">
+                        <path d="M32 10L8 30h7v22h34V30h7z" fill="#fef3c7"/>
+                        <path d="M6 31L32 9l26 22-4 4L32 16 10 35z" fill="#ef4444"/>
+                        <rect x="26" y="34" width="12" height="18" rx="2" fill="#2563eb"/>
+                        <circle cx="35" cy="43" r="1.5" fill="#facc15"/>
+                        <rect x="16" y="34" width="7" height="7" rx="1" fill="#38bdf8"/>
                     </svg>
-                    <span class="nav-label">Wallet</span>
+                    <span data-lang="navHome">হোম</span>
                 </div>
 
-                <!-- 2. Refer -->
-                <div class="nav-item" data-href="refer.html">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="9.5" cy="8" r="3.2"/>
-                        <path d="M4 19c0-3 2.4-5.2 5.5-5.2s5.5 2.2 5.5 5.2"/>
-                        <line x1="18.5" y1="8.5" x2="18.5" y2="13.5"/>
-                        <line x1="16" y1="11" x2="21" y2="11"/>
+                <div class="nav-item" onclick="setActiveNav(this, 'history', 'dashboard.html')">
+                    <svg class="nav-svg" viewBox="0 0 64 64">
+                        <circle cx="32" cy="32" r="26" fill="#f3e8ff"/>
+                        <rect x="16" y="14" width="26" height="34" rx="4" fill="#ffffff" stroke="#a855f7" stroke-width="2.5"/>
+                        <rect x="21" y="21" width="16" height="3.5" rx="1.5" fill="#c084fc"/>
+                        <rect x="21" y="28" width="12" height="3.5" rx="1.5" fill="#c084fc"/>
+                        <rect x="21" y="35" width="14" height="3.5" rx="1.5" fill="#c084fc"/>
+                        <circle cx="43" cy="41" r="11" fill="#7e22ce" stroke="#fff" stroke-width="2"/>
+                        <path d="M43 35v6l4 2" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
                     </svg>
-                    <span class="nav-label">Refer</span>
+                    <span data-lang="navHistory">হিস্টোরি</span>
                 </div>
 
-                <!-- 3. Customer Service -->
-                <div class="nav-item" data-href="support.html">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 13v-1a8 8 0 0 1 16 0v1"/>
-                        <rect x="3" y="12.5" width="3.5" height="5" rx="1.5"/>
-                        <rect x="17.5" y="12.5" width="3.5" height="5" rx="1.5"/>
-                        <path d="M19.5 17.5v1a2.5 2.5 0 0 1-2.5 2.5h-4"/>
+                <div class="nav-item" onclick="setActiveNav(this, 'refer', 'refer.html')">
+                    <svg class="nav-svg" viewBox="0 0 64 64">
+                        <circle cx="24" cy="24" r="8" fill="#3b82f6"/>
+                        <path d="M10 48c0-8 6-13 14-13s14 5 14 13z" fill="#60a5fa"/>
+                        <circle cx="43" cy="26" r="6.5" fill="#10b981"/>
+                        <path d="M32 48c0-6 5-11 11-11s11 5 11 11z" fill="#34d399"/>
+                        <circle cx="48" cy="14" r="8" fill="#fbbf24"/>
+                        <text x="48" y="18" text-anchor="middle" fill="#78350f" font-size="10" font-weight="bold">৳</text>
                     </svg>
-                    <span class="nav-label">Customer<br>Service</span>
+                    <span data-lang="navRefer">রেফার</span>
                 </div>
 
-                <!-- 4. Profile -> Coming Soon -->
-                <div class="nav-item" data-href="profile.html">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="8" r="3.5"/>
-                        <path d="M5.5 19.5c0-3.3 2.8-5.5 6.5-5.5s6.5 2.2 6.5 5.5"/>
+                <div class="nav-item" onclick="setActiveNav(this, 'profile', 'profile.html')">
+                    <svg class="nav-svg" viewBox="0 0 64 64">
+                        <circle cx="32" cy="32" r="26" fill="#dbeafe"/>
+                        <circle cx="32" cy="24" r="10" fill="#fb923c"/>
+                        <path d="M15 51c2-10 9-15 17-15s15 5 17 15a26 26 0 0 1-34 0z" fill="#2563eb"/>
+                        <circle cx="32" cy="32" r="26" fill="none" stroke="#3b82f6" stroke-width="2"/>
                     </svg>
-                    <span class="nav-label">Profile</span>
+                    <span data-lang="navProfile">প্রোফাইল</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- স্লাইড মেনু বার (ল্যাঙ্গুয়েজ চেঞ্জ ও Firebase লগআউট সহ) -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebarOutside(event)">
+        <div class="sidebar-wrapper">
+            <div class="sidebar">
+                <div>
+                    <div class="sidebar-header">
+                        <div class="avatar" style="width:52px; height:52px; font-size:22px; margin-bottom:10px;" id="sidebarAvatarInitial">U</div>
+                        <h3 id="sidebarUserName">User</h3>
+                        <p style="font-size:13px; opacity:0.9;" id="sidebarUserUid">ID: ... | Taka Gor</p>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li onclick="window.location.href='profile.html'"><i class="fa-solid fa-user"></i> <span data-lang="sideProfile">আমার প্রোফাইল</span></li>
+                        <li onclick="window.location.href='deposit.html'"><i class="fa-solid fa-circle-plus"></i> <span data-lang="sideDeposit">ডিপোজিট করুন</span></li>
+                        <li onclick="closeSidebar(); handleSecureNav('withdraw.html')"><i class="fa-solid fa-money-bill-wave"></i> <span data-lang="sideWithdraw">টাকা উত্তোলন (উইথড্র)</span></li>
+                        <li onclick="showAction('recharge')"><i class="fa-solid fa-mobile-screen-button"></i> <span data-lang="sideRecharge">মোবাইল রিচার্জ</span></li>
+                        <li onclick="window.location.href='lucky.html'"><i class="fa-solid fa-ticket"></i> <span data-lang="sideLottery">লটারি</span></li>
+                        <li onclick="showAction('salary')"><i class="fa-solid fa-sack-dollar"></i> <span data-lang="sideSalary">স্যালারি</span></li>
+                        <li onclick="showAction('shop')"><i class="fa-solid fa-store"></i> <span data-lang="sideShop">প্রোডাক্ট শপ (Shop)</span></li>
+                        <li onclick="showAction('telegram')"><i class="fa-brands fa-telegram"></i> <span data-lang="sideTelegram">টেলিগ্রাম গ্রুপ জয়েন</span></li>
+                        <li onclick="window.location.href='support.html'"><i class="fa-solid fa-headset"></i> <span data-lang="sideService">সার্ভিস</span></li>
+                    </ul>
                 </div>
 
-                <!-- 5. Dashboard -->
-                <div class="nav-item" data-href="dashboard.html">
-                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="4" y="4" width="6.5" height="6.5" rx="1.3"/>
-                        <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.3"/>
-                        <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.3"/>
-                        <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.3"/>
-                    </svg>
-                    <span class="nav-label">Dashboard</span>
+                <!-- মেনুর নিচে ভাষা পরিবর্তন (বাংলা <-> English) ও লগআউট -->
+                <div class="sidebar-footer">
+                    <div class="lang-box">
+                        <span class="lang-label"><i class="fa-solid fa-language"></i> <span data-lang="sideLangLabel">ভাষা</span></span>
+                        <div class="lang-switch">
+                            <button class="lang-btn active" id="btn-bn" onclick="setLanguage('bn')">বাংলা</button>
+                            <button class="lang-btn" id="btn-en" onclick="setLanguage('en')">English</button>
+                        </div>
+                    </div>
+                    <button class="logout-btn" onclick="confirmLogout()">
+                        <i class="fa-solid fa-right-from-bracket"></i> <span data-lang="sideLogout">লগ আউট</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -957,9 +1390,177 @@
         const USD_TO_BDT = 120;
         let currentUserDoc = null;
         let userCreatedAtMs = 0;
-        let liveEarningsUnsub = null;
         let currentUnreadNotifIds = [];
+        let referCountUnsub = null;
 
+        // ভাষা ও ড্যাশবোর্ড স্টেট
+        let currentLang = localStorage.getItem('app_lang') || 'bn';
+        let currentBalanceBDT = 0;
+        let isBalanceVisible = false;
+        let balanceTimer;
+
+        let currentRefers = 0;
+        const referMilestones = [
+            { req: 5, reward: 100 },
+            { req: 10, reward: 200 },
+            { req: 15, reward: 300 },
+            { req: 20, reward: 400 }
+        ];
+        let claimedSteps = [false, false, false, false];
+
+        const giftSvg = `
+            <svg width="18" height="18" viewBox="0 0 64 64">
+                <rect x="14" y="28" width="36" height="24" rx="3" fill="#ffffff"/>
+                <rect x="11" y="21" width="42" height="8" rx="2" fill="#fef08a"/>
+                <rect x="29" y="21" width="6" height="31" fill="#ef4444"/>
+                <path d="M32 21c-4-7-11-6-9-1 1 2 9 1 9 1zm0 0c4-7 11-6 9-1-1 2-9 1-9 1z" fill="#ef4444"/>
+            </svg>
+        `;
+
+        const checkSvg = `
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                <path d="M5 13l4 4L19 7" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        `;
+
+        const translations = {
+            bn: {
+                balanceTap: 'ব্যালেন্স দেখুন',
+                marquee: 'স্বাগতম! রিচার্জ, ক্যাশ ভিডিও, স্পিন, লটারি এবং আমাদের Shop থেকে প্রোডাক্ট বেচাকেনা করে আয় করুন। যেকোনো সমস্যায় সার্ভিসে যোগাযোগ করুন।',
+                secTransactions: '💳 লেনদেন ও সাপোর্ট',
+                deposit: 'ডিপোজিট',
+                withdraw: 'উইথড্র',
+                service: 'সার্ভিস',
+                rules: 'কাজের নিয়ম',
+                referTitle: 'রেফার বোনাস মিশন',
+                reward1: '৳১০০',
+                reward2: '৳২০০',
+                reward3: '৳৩০০',
+                reward4: '৳৪০০',
+                step1Req: '৫ রেফার',
+                step2Req: '১০ রেফার',
+                step3Req: '১৫ রেফার',
+                step4Req: '২০ রেফার',
+                secRechargeVideo: '📱 রিচার্জ ও ভিডিও',
+                seeAll: 'সব দেখুন',
+                recharge: 'রিচার্জ',
+                cashVideo: 'ক্যাশ ভিডিও',
+                cashBd: 'ক্যাশ বিডি',
+                secMyJobs: '📋 আমার জব',
+                spinEarn: 'স্পিন করে টাকা',
+                lottery: 'লটারি',
+                leaderboard: 'লিডারবোর্ড',
+                secSalaryShop: '🛍️ স্যালারি ও শপ',
+                salary: 'স্যালারি',
+                telegram: 'টেলিগ্রাম গ্রুপ জয়েন',
+                shop: 'Shop',
+                navHome: 'হোম',
+                navHistory: 'হিস্টোরি',
+                navRefer: 'রেফার',
+                navProfile: 'প্রোফাইল',
+                sideProfile: 'আমার প্রোফাইল',
+                sideDeposit: 'ডিপোজিট করুন',
+                sideWithdraw: 'টাকা উত্তোলন (উইথড্র)',
+                sideRecharge: 'মোবাইল রিচার্জ',
+                sideLottery: 'লটারি',
+                sideSalary: 'স্যালারি',
+                sideShop: 'প্রোডাক্ট শপ (Shop)',
+                sideTelegram: 'টেলিগ্রাম গ্রুপ জয়েন',
+                sideService: 'সার্ভিস',
+                sideLangLabel: 'ভাষা',
+                sideLogout: 'লগ আউট'
+            },
+            en: {
+                balanceTap: 'Tap for Balance',
+                marquee: 'Welcome! Earn daily via Recharge, Cash Video, Spin, Lottery, and buying/selling products in our Shop. Contact Service for any help.',
+                secTransactions: '💳 Transactions & Support',
+                deposit: 'Deposit',
+                withdraw: 'Withdraw',
+                service: 'Service',
+                rules: 'Work Rules',
+                referTitle: 'Refer Bonus Mission',
+                reward1: '৳100',
+                reward2: '৳200',
+                reward3: '৳300',
+                reward4: '৳400',
+                step1Req: '5 Refers',
+                step2Req: '10 Refers',
+                step3Req: '15 Refers',
+                step4Req: '20 Refers',
+                secRechargeVideo: '📱 Recharge & Video',
+                seeAll: 'See All',
+                recharge: 'Recharge',
+                cashVideo: 'Cash Video',
+                cashBd: 'Cash BD',
+                secMyJobs: '📋 My Jobs',
+                spinEarn: 'Spin & Earn',
+                lottery: 'Lottery',
+                leaderboard: 'Leaderboard',
+                secSalaryShop: '🛍️ Salary & Shop',
+                salary: 'Salary',
+                telegram: 'Join Telegram',
+                shop: 'Shop',
+                navHome: 'Home',
+                navHistory: 'History',
+                navRefer: 'Refer',
+                navProfile: 'Profile',
+                sideProfile: 'My Profile',
+                sideDeposit: 'Deposit Money',
+                sideWithdraw: 'Withdraw Money',
+                sideRecharge: 'Mobile Recharge',
+                sideLottery: 'Lottery',
+                sideSalary: 'Salary',
+                sideShop: 'Product Shop',
+                sideTelegram: 'Join Telegram Group',
+                sideService: 'Customer Service',
+                sideLangLabel: 'Language',
+                sideLogout: 'Log Out'
+            }
+        };
+
+        const actionNames = {
+            rules: { bn: 'কাজের নিয়ম', en: 'Work Rules' },
+            recharge: { bn: 'মোবাইল রিচার্জ', en: 'Mobile Recharge' },
+            leaderboard: { bn: 'লিডারবোর্ড', en: 'Leaderboard' },
+            salary: { bn: 'স্যালারি', en: 'Salary' },
+            telegram: { bn: 'টেলিগ্রাম গ্রুপ জয়েন', en: 'Join Telegram Group' },
+            shop: { bn: 'Shop (প্রোডাক্ট বেচাকেনা)', en: 'Product Shop' },
+            home: { bn: 'হোম', en: 'Home' },
+            history: { bn: 'হিস্টোরি', en: 'History' },
+            refer: { bn: 'রেফার', en: 'Refer' },
+            profile: { bn: 'প্রোফাইল', en: 'Profile' }
+        };
+
+        function formatNum(num) {
+            if (currentLang === 'en') return num.toString();
+            const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return num.toString().replace(/\d/g, d => bnDigits[d]);
+        }
+
+        function setLanguage(lang, silent = false) {
+            currentLang = lang;
+            localStorage.setItem('app_lang', lang);
+            document.getElementById('btn-bn').classList.toggle('active', lang === 'bn');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                const key = el.getAttribute('data-lang');
+                if (translations[lang][key]) {
+                    el.innerText = translations[lang][key];
+                }
+            });
+
+            document.getElementById('marqueeText').innerText = translations[lang].marquee;
+            if (isBalanceVisible) {
+                document.getElementById('balanceText').innerText = `৳ ${currentBalanceBDT.toFixed(2)}`;
+            }
+            renderReferMission();
+            if (!silent) {
+                showToast(lang === 'bn' ? 'ভাষা বাংলায় পরিবর্তন করা হয়েছে' : 'Language changed to English', 'info');
+            }
+        }
+
+        // URL থেকে রেফারেল কোড ডিটেক্ট
         (function detectReferralFromUrl() {
             const urlParams = new URLSearchParams(window.location.search);
             const refFromUrl = urlParams.get('ref');
@@ -1000,39 +1601,43 @@
             return name.length <= 2 ? name + "***" : name.slice(0, 2) + "****";
         }
 
-        function formatShortUSD(val) {
-            const num = Number(val || 0);
-            if (num === 0) return "0$";
-            return (Number.isInteger(num) ? num : num.toFixed(2)) + "$";
-        }
+        // ইউজারের নাম, ব্যালেন্স ও ভেরিফিকেশন আপডেট
+        function updateDashboardUserUI() {
+            if (!currentUserDoc) return;
+            const uName = currentUserDoc.name || 'User';
+            const uUid = currentUserDoc.uid || '---';
+            const balUSD = Number(currentUserDoc.balanceUSD || 0);
+            currentBalanceBDT = parseFloat((balUSD * USD_TO_BDT).toFixed(2));
 
-        function updateWalletDisplay() {
-            const balUSD = currentUserDoc ? Number(currentUserDoc.balanceUSD || 0) : 0;
-            const todayEarn = (currentUserDoc && (!currentUserDoc.lastEarnDate || isDateToday(currentUserDoc.lastEarnDate)))
-                ? Number(currentUserDoc.todayEarnUSD || 0) : 0;
+            document.getElementById('userGreeting').textContent = uName;
+            document.getElementById('headerSubUid').textContent = `ID: ${uUid} | Taka Gor`;
+            document.getElementById('avatarInitial').textContent = uName.charAt(0).toUpperCase();
 
-            const jobRewardUSD = currentUserDoc && currentUserDoc._todayJobReward !== undefined
-                ? Number(currentUserDoc._todayJobReward) : todayEarn;
-            const referBonusUSD = currentUserDoc && currentUserDoc._totalReferBonus !== undefined
-                ? Number(currentUserDoc._totalReferBonus) : 0;
-            const withdrawUSD = currentUserDoc ? Number(currentUserDoc.totalWithdrawUSD || 0) : 0;
+            document.getElementById('sidebarUserName').textContent = uName;
+            document.getElementById('sidebarUserUid').textContent = `ID: ${uUid} | Taka Gor`;
+            document.getElementById('sidebarAvatarInitial').textContent = uName.charAt(0).toUpperCase();
 
-            document.getElementById("totalBalanceAmount").textContent = `${balUSD.toFixed(2)}$`;
-            document.getElementById("todayEarnAmount").textContent = `$${todayEarn.toFixed(2)}`;
-            document.getElementById("jobRewardAmount").textContent = formatShortUSD(jobRewardUSD);
-            document.getElementById("referBonusAmount").textContent = formatShortUSD(referBonusUSD);
-            document.getElementById("withdrawAmount").textContent = formatShortUSD(withdrawUSD);
+            if (isBalanceVisible) {
+                document.getElementById('balanceText').textContent = `৳ ${currentBalanceBDT.toFixed(2)}`;
+            }
+
+            if (Array.isArray(currentUserDoc.claimedReferSteps) && currentUserDoc.claimedReferSteps.length === 4) {
+                claimedSteps = currentUserDoc.claimedReferSteps;
+            }
+            renderReferMission();
         }
 
         function updateVerificationUI() {
             const verified = (currentUserDoc && currentUserDoc.isVerified === true);
             const badgeEl = document.getElementById('headerVerifiedBadge');
-            if (badgeEl) {
-                badgeEl.style.display = verified ? 'inline-flex' : 'none';
-            }
+            const verifyBtn = document.getElementById('verifyPillBtn');
+            if (badgeEl) badgeEl.style.display = verified ? 'inline-flex' : 'none';
+            if (verifyBtn) verifyBtn.style.display = verified ? 'none' : 'inline-block';
         }
 
+        // সেশন দ্রুত রিস্টোর করা
         (function restoreSessionInstantly() {
+            setLanguage(currentLang, true);
             const cachedUser = JSON.parse(localStorage.getItem('microtask_cached_user'));
             if (cachedUser && cachedUser.uid) {
                 currentUserDoc = cachedUser;
@@ -1041,56 +1646,67 @@
                 }
                 document.getElementById('authScreen').style.display = 'none';
                 document.getElementById('mainWallet').style.display = 'flex';
-                document.getElementById('userGreeting').textContent = `Hi, ${cachedUser.name || 'User'}`;
-                updateWalletDisplay();
+                updateDashboardUserUI();
                 updateVerificationUI();
             }
         })();
 
-        function isUserVerified() { return (currentUserDoc && currentUserDoc.isVerified === true); }
+        function isUserVerified() {
+            return (currentUserDoc && currentUserDoc.isVerified === true);
+        }
 
         function handleSecureNav(destinationUrl) {
             if (!isUserVerified()) {
-                showToast("Verify account with 50 BDT to unlock this feature!", "error");
+                showToast(currentLang === 'bn' ? "এই অপশন আনলক করতে ৳৫০ দিয়ে ভেরিফাই করুন!" : "Verify account with 50 BDT to unlock!", "error");
                 openVerifyModal();
                 return;
             }
             window.location.href = destinationUrl;
         }
 
-        const allSelectableItems = document.querySelectorAll('.action-item, .nav-item');
-        allSelectableItems.forEach(item => {
-            item.addEventListener('click', () => {
-                allSelectableItems.forEach(el => el.classList.remove('active'));
-                item.classList.add('active');
+        // ব্যালেন্স ট্যাপ ফাংশন
+        function toggleBalance() {
+            const btn = document.getElementById('balanceBtn');
+            const text = document.getElementById('balanceText');
 
-                const targetHref = item.getAttribute('data-href');
-                const secureHref = item.getAttribute('data-secure-href');
-                const toastMsg = item.getAttribute('data-toast');
+            if (!isBalanceVisible) {
+                isBalanceVisible = true;
+                btn.classList.add('active');
+                text.style.opacity = '0';
+                setTimeout(() => {
+                    text.innerHTML = `৳ ${currentBalanceBDT.toFixed(2)}`;
+                    text.style.opacity = '1';
+                }, 150);
 
-                if (toastMsg) {
-                    showToast(toastMsg, 'info');
-                    return;
-                }
-                if (secureHref) {
-                    setTimeout(() => handleSecureNav(secureHref), 120);
-                    return;
-                }
-                if (targetHref && targetHref !== 'index.html') {
-                    setTimeout(() => { window.location.href = targetHref; }, 120);
-                }
-            });
-        });
+                clearTimeout(balanceTimer);
+                balanceTimer = setTimeout(() => { hideBalance(); }, 4000);
+            } else {
+                hideBalance();
+            }
+        }
 
+        function hideBalance() {
+            const btn = document.getElementById('balanceBtn');
+            const text = document.getElementById('balanceText');
+            isBalanceVisible = false;
+            btn.classList.remove('active');
+            text.style.opacity = '0';
+            setTimeout(() => {
+                text.innerHTML = translations[currentLang].balanceTap;
+                text.style.opacity = '1';
+            }, 150);
+        }
+
+        // গ্যালারি থেকে প্রোফাইল ছবি আপলোড
         const avatarInput = document.getElementById('avatarInput');
         const profileImage = document.getElementById('profileImage');
-        const defaultAvatarSvg = document.getElementById('defaultAvatarSvg');
+        const avatarInitial = document.getElementById('avatarInitial');
 
         const savedPhoto = localStorage.getItem('userProfilePhoto');
         if (savedPhoto) {
             profileImage.src = savedPhoto;
             profileImage.style.display = 'block';
-            defaultAvatarSvg.style.display = 'none';
+            avatarInitial.style.display = 'none';
         }
 
         avatarInput.addEventListener('change', (e) => {
@@ -1101,89 +1717,137 @@
                 const dataUrl = event.target.result;
                 profileImage.src = dataUrl;
                 profileImage.style.display = 'block';
-                defaultAvatarSvg.style.display = 'none';
+                avatarInitial.style.display = 'none';
                 try { localStorage.setItem('userProfilePhoto', dataUrl); } catch (err) {}
-                showToast("প্রোফাইল ছবি আপডেট হয়েছে!", "success");
+                showToast(currentLang === 'bn' ? "প্রোফাইল ছবি আপডেট হয়েছে!" : "Profile photo updated!", "success");
             };
             reader.readAsDataURL(file);
         });
 
-        function listenToLiveEarnings(userUid) {
-            if (liveEarningsUnsub) {
-                liveEarningsUnsub();
-                liveEarningsUnsub = null;
-            }
-            if (!userUid) return;
+        // Firestore থেকে লাইভ রেফার সংখ্যা শোনা
+        function listenToReferralCount(my6DigitUid) {
+            if (referCountUnsub) { referCountUnsub(); referCountUnsub = null; }
+            if (!my6DigitUid) return;
 
-            const my6DigitUID = currentUserDoc ? String(currentUserDoc.uid || '').trim() : '';
-            const uidList = [userUid];
-            if (my6DigitUID && my6DigitUID !== userUid) uidList.push(my6DigitUID);
-
-            liveEarningsUnsub = db.collection("task_history")
-                .where("uid", "in", uidList)
+            referCountUnsub = db.collection("users")
+                .where("referredBy", "==", String(my6DigitUid).trim())
                 .onSnapshot(snap => {
-                    const todayStr = getTodayString();
-                    let calculatedToday = 0;
-                    let calculatedTotal = 0;
-                    let todayJobReward = 0;
-                    let totalReferBonus = 0;
-
-                    snap.forEach(doc => {
-                        const h = doc.data();
-                        const amount = Number(h.amountUSD || h.amount || h.reward || h.earn || 0);
-                        if (amount > 0) {
-                            calculatedTotal += amount;
-                            const tType = String(h.taskType || '').toLowerCase();
-                            const isRefer = tType.includes('refer');
-                            if (isRefer) totalReferBonus += amount;
-
-                            const itemDate = h.date || h.createdAt || h.timestamp;
-                            if (isDateToday(itemDate) || (!itemDate && doc.metadata && doc.metadata.hasPendingWrites)) {
-                                calculatedToday += amount;
-                                if (!isRefer) todayJobReward += amount;
-                            }
-                        }
-                    });
-
-                    if (currentUserDoc) {
-                        const existingToday = (currentUserDoc.lastEarnDate && isDateToday(currentUserDoc.lastEarnDate)) ? Number(currentUserDoc.todayEarnUSD || 0) : 0;
-                        const existingTotal = Number(currentUserDoc.totalEarnUSD || 0);
-
-                        const finalToday = parseFloat(Math.max(calculatedToday, existingToday).toFixed(4));
-                        const finalTotal = parseFloat(Math.max(calculatedTotal, existingTotal).toFixed(4));
-
-                        currentUserDoc.todayEarnUSD = finalToday;
-                        currentUserDoc.totalEarnUSD = finalTotal;
-                        currentUserDoc.lastEarnDate = todayStr;
-                        currentUserDoc._todayJobReward = parseFloat(Math.max(todayJobReward, finalToday - totalReferBonus, 0).toFixed(2));
-                        currentUserDoc._totalReferBonus = parseFloat(totalReferBonus.toFixed(2));
-
-                        updateWalletDisplay();
-
-                        const cached = JSON.parse(localStorage.getItem('microtask_cached_user')) || {};
-                        cached.todayEarnUSD = finalToday;
-                        cached.totalEarnUSD = finalTotal;
-                        cached.lastEarnDate = todayStr;
-                        localStorage.setItem('microtask_cached_user', JSON.stringify(cached));
-                    }
-                }, err => console.log("Earnings listener error:", err));
+                    currentRefers = snap.size;
+                    renderReferMission();
+                }, err => console.log("Refer count listener error:", err));
         }
 
+        // ৪ ধাপের রেফার বোনাস মিশন রেন্ডার
+        function renderReferMission() {
+            let claimedCount = 0;
+            let readyIndex = -1;
+
+            referMilestones.forEach((m, idx) => {
+                const itemEl = document.getElementById(`step-${idx}`);
+                const circleEl = document.getElementById(`circle-${idx}`);
+                const statusEl = document.getElementById(`status-${idx}`);
+                const prevClaimed = idx === 0 ? true : claimedSteps[idx - 1];
+
+                itemEl.classList.remove('completed', 'ready');
+
+                if (claimedSteps[idx]) {
+                    claimedCount++;
+                    itemEl.classList.add('completed');
+                    circleEl.innerHTML = checkSvg;
+                    statusEl.innerText = currentLang === 'bn' ? 'সম্পন্ন' : 'Done';
+                } else if (prevClaimed && currentRefers >= m.req) {
+                    readyIndex = idx;
+                    itemEl.classList.add('ready');
+                    circleEl.innerHTML = giftSvg;
+                    statusEl.innerText = currentLang === 'bn' ? 'সংগ্রহ' : 'Claim';
+                } else {
+                    circleEl.innerText = formatNum(idx + 1);
+                    statusEl.innerText = currentLang === 'bn' ? 'লক' : 'Locked';
+                }
+            });
+
+            const fillWidths = ['0%', '25%', '50%', '75%', '100%'];
+            document.getElementById('referGreenLine').style.width = fillWidths[claimedCount];
+
+            const yellowStepCount = (readyIndex !== -1) ? (readyIndex + 1) : claimedCount;
+            document.getElementById('referYellowLine').style.width = fillWidths[yellowStepCount];
+        }
+
+        // Firestore ট্রানজ্যাকশনের মাধ্যমে রেফার মিশন বোনাস ক্লেইম
+        function claimReferStep(idx) {
+            const user = auth.currentUser;
+            if (!user) return;
+
+            const m = referMilestones[idx];
+            const prevClaimed = idx === 0 ? true : claimedSteps[idx - 1];
+
+            if (claimedSteps[idx]) {
+                showToast(currentLang === 'bn' ? 'এই ধাপটি ইতিমধ্যে সম্পন্ন হয়েছে ✓' : 'Step already completed ✓', 'info');
+                return;
+            }
+            if (!prevClaimed) {
+                showToast(currentLang === 'bn' ? 'প্রথমে আগের ধাপটি সম্পন্ন করুন!' : 'Complete the previous step first!', 'error');
+                return;
+            }
+            if (currentRefers < m.req) {
+                showToast(currentLang === 'bn' ? `এই ধাপের জন্য ${formatNum(m.req)}টি রেফার প্রয়োজন! (আপনার: ${formatNum(currentRefers)})` : `${m.req} refers needed! (Current: ${currentRefers})`, 'error');
+                return;
+            }
+
+            const rewardUSD = parseFloat((m.reward / USD_TO_BDT).toFixed(4));
+            const todayStr = getTodayString();
+            const userRef = db.collection("users").doc(user.uid);
+
+            db.runTransaction(async (transaction) => {
+                const snap = await transaction.get(userRef);
+                if (!snap.exists) throw new Error("User not found");
+                const uData = snap.data();
+                const steps = Array.isArray(uData.claimedReferSteps) && uData.claimedReferSteps.length === 4
+                    ? [...uData.claimedReferSteps] : [false, false, false, false];
+                if (steps[idx]) throw new Error("Already claimed!");
+                steps[idx] = true;
+
+                const isToday = isDateToday(uData.lastEarnDate);
+                const newBalUSD = parseFloat((Number(uData.balanceUSD || 0) + rewardUSD).toFixed(4));
+                const newTotalUSD = parseFloat((Number(uData.totalEarnUSD || 0) + rewardUSD).toFixed(4));
+                const newTodayUSD = parseFloat(((isToday ? Number(uData.todayEarnUSD || 0) : 0) + rewardUSD).toFixed(4));
+
+                transaction.update(userRef, {
+                    balanceUSD: newBalUSD,
+                    totalEarnUSD: newTotalUSD,
+                    todayEarnUSD: newTodayUSD,
+                    lastEarnDate: todayStr,
+                    claimedReferSteps: steps
+                });
+                return { steps, newBalUSD };
+            }).then(res => {
+                claimedSteps = res.steps;
+                if (currentUserDoc) {
+                    currentUserDoc.balanceUSD = res.newBalUSD;
+                    currentUserDoc.claimedReferSteps = res.steps;
+                }
+                db.collection("task_history").add({
+                    uid: user.uid,
+                    amountUSD: rewardUSD,
+                    amountBDT: m.reward,
+                    taskType: "refer_mission",
+                    title: `Refer Mission (${m.req} Refers)`,
+                    date: todayStr,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                updateDashboardUserUI();
+                showToast(currentLang === 'bn' ? `অভিনন্দন! ৳${formatNum(m.reward)} বোনাস যোগ হয়েছে ✓` : `Congrats! ৳${m.reward} bonus added ✓`, 'success');
+            }).catch(err => {
+                showToast(err.message || "Claim failed!", "error");
+            });
+        }
+
+        // ভেরিফিকেশন মোডাল (৳৫০)
         function openVerifyModal() {
             if (isUserVerified()) { showToast("Your account is already Verified!", "success"); return; }
             document.getElementById('verificationModal').classList.add('active');
         }
         function closeVerifyModal() { document.getElementById('verificationModal').classList.remove('active'); }
-
-        function confirmLogout() {
-            auth.signOut().then(() => {
-                localStorage.removeItem('microtask_cached_user');
-                document.getElementById('accountBlockedScreen').classList.remove('active');
-                document.getElementById('mainWallet').style.display = 'none';
-                document.getElementById('authScreen').style.display = 'block';
-                showToast('Logged out successfully.', 'info');
-            });
-        }
 
         function processAccountVerification() {
             const user = auth.currentUser;
@@ -1227,7 +1891,7 @@
                 localStorage.setItem('microtask_cached_user', JSON.stringify(cached));
 
                 updateVerificationUI();
-                updateWalletDisplay();
+                updateDashboardUserUI();
                 closeVerifyModal();
                 showToast("Account Verified! ৳50 ($0.42) deducted.", "success");
 
@@ -1261,12 +1925,14 @@
             });
         }
 
+        // Auth ফাংশনসমূহ
         function toggleInvezoPassword(id, btn) {
             const input = document.getElementById(id);
             const icon = btn.querySelector('i');
             if (input.type === 'password') { input.type = 'text'; if (icon) icon.className = 'fa-regular fa-eye'; }
             else { input.type = 'password'; if (icon) icon.className = 'fa-regular fa-eye-slash'; }
         }
+
         const sheet = document.getElementById('sheet');
         function openSheet(view) {
             sheet.classList.add('open');
@@ -1314,6 +1980,7 @@
                         name, email, password, uid: randomUID,
                         balanceUSD: 0.00, todayEarnUSD: 0.00, totalEarnUSD: 0.00,
                         lastEarnDate: todayStr, isVerified: false, isBlocked: false,
+                        claimedReferSteps: [false, false, false, false],
                         referredBy: referCode || null,
                         createdAt: firebase.firestore.FieldValue.serverTimestamp()
                     };
@@ -1331,7 +1998,7 @@
                 .then(() => {
                     msgEl.textContent = 'Account created successfully!';
                     msgEl.className = 'message show';
-                    setTimeout(() => { closeSheet(); }, 500);
+                    setTimeout(() => { closeSheet(); }, 400);
                 })
                 .catch(err => {
                     msgEl.textContent = err.message;
@@ -1370,8 +2037,22 @@
                 .catch(err => { msgEl.textContent = err.message; msgEl.className = 'message show error'; });
         }
 
-        function handleSocialAuth(provider) { showToast(`${provider} login will be available in next update!`, "info"); }
+        function handleSocialAuth(provider) {
+            showToast(`${provider} login will be available in next update!`, "info");
+        }
 
+        function confirmLogout() {
+            closeSidebar();
+            auth.signOut().then(() => {
+                localStorage.removeItem('microtask_cached_user');
+                document.getElementById('accountBlockedScreen').classList.remove('active');
+                document.getElementById('mainWallet').style.display = 'none';
+                document.getElementById('authScreen').style.display = 'block';
+                showToast(currentLang === 'bn' ? 'সফলভাবে লগআউট হয়েছে।' : 'Logged out successfully.', 'info');
+            });
+        }
+
+        // নোটিফিকেশন ব্যাজ ও পেজ ওপেন (notifications.html)
         function initNotificationBadge() {
             const badge = document.getElementById('notifBadgeCount');
             db.collection("notifications").onSnapshot(snapshot => {
@@ -1416,6 +2097,32 @@
             window.location.href = 'notifications.html';
         }
 
+        // সাইডবার ও নেভিগেশন
+        function toggleSidebar() { document.getElementById('sidebarOverlay').style.display = 'flex'; }
+        function closeSidebar() { document.getElementById('sidebarOverlay').style.display = 'none'; }
+        function closeSidebarOutside(e) {
+            if (e.target.id === 'sidebarOverlay' || e.target.classList.contains('sidebar-wrapper')) {
+                closeSidebar();
+            }
+        }
+
+        function setActiveNav(element, key, targetPage) {
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+            if (targetPage) {
+                setTimeout(() => { window.location.href = targetPage; }, 120);
+            } else {
+                showAction(key);
+            }
+        }
+
+        function showAction(key) {
+            closeSidebar();
+            const label = actionNames[key] ? actionNames[key][currentLang] : key;
+            const suffix = currentLang === 'bn' ? 'ওপেন হচ্ছে...' : 'opening...';
+            showToast(`${label} ${suffix}`, 'info');
+        }
+
         function showToast(message, type = 'info') {
             const toast = document.getElementById('toastBox');
             const toastMsg = document.getElementById('toastMsg');
@@ -1428,6 +2135,7 @@
             setTimeout(() => { toast.classList.remove('show'); }, 2200);
         }
 
+        // Firebase Auth স্টেট লিসেনার (রেজিস্ট্রেশন বা লগইনের পর সরাসরি নতুন ড্যাশবোর্ড দেখাবে)
         auth.onAuthStateChanged(user => {
             if (user) {
                 db.collection("users").doc(user.uid).onSnapshot(doc => {
@@ -1449,16 +2157,15 @@
                         localStorage.setItem('microtask_cached_user', JSON.stringify(currentUserDoc));
                         document.getElementById('authScreen').style.display = 'none';
                         document.getElementById('mainWallet').style.display = 'flex';
-                        document.getElementById('userGreeting').textContent = `Hi, ${currentUserDoc.name || 'User'}`;
 
-                        updateWalletDisplay();
+                        updateDashboardUserUI();
                         updateVerificationUI();
                         initNotificationBadge();
-                        if (!liveEarningsUnsub) listenToLiveEarnings(user.uid);
+                        listenToReferralCount(currentUserDoc.uid);
                     }
                 });
             } else {
-                if (liveEarningsUnsub) { liveEarningsUnsub(); liveEarningsUnsub = null; }
+                if (referCountUnsub) { referCountUnsub(); referCountUnsub = null; }
                 localStorage.removeItem('microtask_cached_user');
                 document.getElementById('accountBlockedScreen').classList.remove('active');
                 document.getElementById('mainWallet').style.display = 'none';
@@ -1466,6 +2173,7 @@
             }
         });
 
+        // Pull-to-refresh
         let touchStartY = 0, touchDiffY = 0;
         const refreshIndicator = document.getElementById('pullRefreshIndicator');
         window.addEventListener('touchstart', (e) => { if (window.scrollY === 0) touchStartY = e.touches[0].clientY; }, { passive: true });
@@ -1476,7 +2184,7 @@
             touchStartY = 0; touchDiffY = 0;
         });
 
-        initNotificationBadge();
+        renderReferMission();
     </script>
 </body>
 </html>
