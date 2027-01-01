@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -37,33 +38,53 @@
             background: #e5e7eb;
             color: #111111;
             overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior-y: contain;
+            -webkit-overflow-scrolling: touch;
         }
 
-        /* Pull-to-refresh Indicator */
-        .pull-refresh-indicator {
+        /* অ্যাপের মাঝখানে গোল রিফ্রেশ সার্কেল স্পিনার */
+        .center-refresh-overlay {
             position: fixed;
-            top: 10px;
-            left: 50%;
-            transform: translateX(-50%) translateY(-60px);
-            background: #ffffff;
-            border: 1.5px solid #141414;
-            color: #141414;
-            padding: 8px 16px;
-            border-radius: 30px;
-            font-size: 11.5px;
-            font-weight: 800;
-            display: flex;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(2px);
+            display: none;
             align-items: center;
-            gap: 8px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
-            z-index: 5000;
-            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s;
-            opacity: 0;
+            justify-content: center;
+            z-index: 6000;
             pointer-events: none;
         }
-        .pull-refresh-indicator.visible {
-            transform: translateX(-50%) translateY(0);
-            opacity: 1;
+
+        .center-refresh-overlay.visible {
+            display: flex;
+        }
+
+        .center-spinner-box {
+            width: 68px;
+            height: 68px;
+            background: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.22);
+            border: 2px solid #fee2e2;
+        }
+
+        .center-spinner-ring {
+            width: 40px;
+            height: 40px;
+            border: 4.5px solid #fee2e2;
+            border-top-color: #e60000;
+            border-right-color: #008000;
+            border-radius: 50%;
+            animation: centerSpin 0.75s linear infinite;
+        }
+
+        @keyframes centerSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
         /* ================= 1. AUTH SCREEN ================= */
@@ -126,7 +147,7 @@
         .social-circle.google { color: #4285f4; }
         .social-circle.facebook { color: #1877f2; font-family: Arial, sans-serif; font-size: 22px; }
 
-        /* ================= 2. TAKA GOR COMPACT & BOLD DASHBOARD ================= */
+        /* ================= 2. TAKA GOR DASHBOARD ================= */
         .wallet-wrapper {
             display: none;
             width: 100%;
@@ -134,24 +155,25 @@
             justify-content: center;
         }
 
+        /* উপরে-নিচে হালকা স্ক্রলযোগ্য কন্টেইনার */
         .app-container {
             width: 100%;
             max-width: 430px;
             background-color: #eef0f3;
-            min-height: 100dvh;
+            min-height: calc(100dvh + 55px);
             position: relative;
             box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
-            padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+            padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
             overflow-x: hidden;
         }
 
-        /* হেডার সেকশন (টাইট ও কম্প্যাক্ট) */
+        /* লাল হেডার কার্ড (সামান্য নিচে ও চ্যাপ্টা লুক) */
         .header {
             background: linear-gradient(180deg, #ff0000 0%, #d40000 100%);
             color: white;
-            padding: max(10px, env(safe-area-inset-top)) 14px 20px 14px;
-            border-bottom-left-radius: 24px;
-            border-bottom-right-radius: 24px;
+            padding: max(12px, env(safe-area-inset-top)) 14px 28px 14px;
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
             box-shadow: 0 4px 12px rgba(217, 0, 0, 0.3);
         }
 
@@ -159,7 +181,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .user-info {
@@ -177,8 +199,8 @@
         }
 
         .avatar {
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             background-color: #008000;
             border: 2px solid #ffffff;
             border-radius: 50%;
@@ -228,10 +250,38 @@
             filter: drop-shadow(0 1px 3px rgba(255, 255, 255, 0.45));
         }
 
-        .app-title span.sub-uid {
-            font-size: 11px;
-            opacity: 0.92;
-            display: block;
+        /* UID + কপি বাটন রো */
+        .uid-copy-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .sub-uid {
+            font-size: 11.5px;
+            font-weight: 600;
+            opacity: 0.95;
+        }
+
+        .copy-uid-btn {
+            background: rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: transform 0.12s;
+        }
+
+        .copy-uid-btn:active {
+            transform: scale(0.92);
+            background: rgba(255, 255, 255, 0.35);
         }
 
         .header-right {
@@ -278,7 +328,7 @@
             padding: 0 3px;
         }
 
-        /* ছোট ও স্মার্ট ব্যালেন্স পিল */
+        /* ব্যালেন্স পিল */
         .balance-container {
             display: flex;
             justify-content: center;
@@ -287,12 +337,12 @@
         .balance-pill {
             background-color: #ffffff;
             color: #d90000;
-            width: 185px;
-            height: 32px;
-            border-radius: 20px;
+            width: 192px;
+            height: 31px;
+            border-radius: 18px;
             display: flex;
             align-items: center;
-            padding: 3px 8px;
+            padding: 2px 8px;
             cursor: pointer;
             position: relative;
             overflow: hidden;
@@ -302,8 +352,8 @@
         }
 
         .taka-circle {
-            width: 23px;
-            height: 23px;
+            width: 22px;
+            height: 22px;
             background-color: #e60000;
             color: white;
             border-radius: 50%;
@@ -311,7 +361,7 @@
             align-items: center;
             justify-content: center;
             font-weight: bold;
-            font-size: 13px;
+            font-size: 12.5px;
             z-index: 2;
             transition: transform 0.35s ease;
             flex-shrink: 0;
@@ -326,29 +376,32 @@
         }
 
         .balance-pill.active .taka-circle {
-            transform: translateX(143px);
+            transform: translateX(150px);
         }
 
-        /* চলমান নোটিশ বার */
+        /* হাইলাইটেড, মোটা ও বোল্ড হেডলাইন/নোটিশ বার */
         .notice-bar {
-            background-color: #ffffff;
-            margin: -12px 6px 4px 6px;
-            padding: 5px 10px;
-            border-radius: 8px;
+            background: linear-gradient(90deg, #fffbeb 0%, #fef9c3 50%, #fffbeb 100%);
+            margin: -15px 6px 6px 6px;
+            padding: 9px 12px;
+            min-height: 40px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
-            gap: 8px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.07);
-            border-left: 4px solid #008000;
+            gap: 10px;
+            box-shadow: 0 3px 10px rgba(234, 179, 8, 0.22);
+            border: 1.5px solid #fde047;
+            border-left: 5px solid #e60000;
         }
 
         .notice-bar marquee {
-            font-size: 12.5px;
-            color: #222;
-            font-weight: 600;
+            font-size: 13.5px;
+            color: #111827;
+            font-weight: 800;
+            letter-spacing: 0.1px;
         }
 
-        /* সেকশন হেডার (কম্প্যাক্ট) */
+        /* সেকশন হেডার */
         .section-header {
             display: flex;
             justify-content: space-between;
@@ -373,7 +426,7 @@
             cursor: pointer;
         }
 
-        /* কার্ড গ্রিড (সুইয়ের মতো পাতলা গ্যাপ ও ছোট সাদা বর্ডার) */
+        /* কার্ড গ্রিড (সুইয়ের মতো পাতলা গ্যাপ ও বোল্ড আইকন) */
         .grid-menu {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -404,7 +457,6 @@
             transform: scale(0.95);
         }
 
-        /* আইকন অনেক বড় ও বোল্ড */
         .svg-icon {
             width: 60px;
             height: 60px;
@@ -429,7 +481,7 @@
             white-space: nowrap;
         }
 
-        /* ৪ ধাপের রেফার বোনাস মিশন কার্ড (টাইট ও বোল্ড) */
+        /* ৪ ধাপের রেফার বোনাস মিশন কার্ড */
         .refer-mission-card {
             margin: 1px 6px 5px 6px;
             background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
@@ -588,7 +640,7 @@
         .step-item.ready .step-status { color: #d97706; }
         .step-item.completed .step-status { color: #16a34a; }
 
-        /* ফুটার বটম নেভিগেশন বার (বড় ও বোল্ড আইকন) */
+        /* ফুটার বটম নেভিগেশন বার */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -788,9 +840,11 @@
 </head>
 <body>
 
-    <div class="pull-refresh-indicator" id="pullRefreshIndicator">
-        <i class="fa-solid fa-arrows-rotate fa-spin"></i>
-        <span>রিফ্রেশ করা হচ্ছে...</span>
+    <!-- অ্যাপের মাঝখানে ঘুরতে থাকা সার্কেল রিফ্রেশ লোডার -->
+    <div class="center-refresh-overlay" id="centerRefreshOverlay">
+        <div class="center-spinner-box">
+            <div class="center-spinner-ring"></div>
+        </div>
     </div>
 
     <!-- ================= 1. AUTH SCREEN ================= -->
@@ -926,7 +980,7 @@
     <!-- ================= 2. NEW TAKA GOR BOLD & COMPACT DASHBOARD ================= -->
     <div id="mainWallet" class="wallet-wrapper">
         <div class="app-container">
-            <!-- হেডার -->
+            <!-- লাল হেডার কার্ড (সামান্য নিচে ও চ্যাপ্টা) -->
             <div class="header">
                 <div class="top-bar">
                     <div class="user-info">
@@ -948,7 +1002,13 @@
                                     </svg>
                                 </span>
                             </div>
-                            <span class="sub-uid" id="headerSubUid">ID: ...</span>
+                            <!-- UID ও কপি অপশন -->
+                            <div class="uid-copy-row">
+                                <span class="sub-uid" id="headerSubUid">ID: ...</span>
+                                <button type="button" class="copy-uid-btn" onclick="copyUserUid()">
+                                    <i class="fa-regular fa-copy"></i> <span data-lang="copyBtn">কপি</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -961,7 +1021,7 @@
                     </div>
                 </div>
 
-                <!-- ছোট ব্যালেন্স ট্যাপ অপশন -->
+                <!-- ব্যালেন্স পিল -->
                 <div class="balance-container">
                     <div class="balance-pill" id="balanceBtn" onclick="toggleBalance()">
                         <div class="taka-circle">৳</div>
@@ -970,12 +1030,12 @@
                 </div>
             </div>
 
-            <!-- চলমান নোটিশ বার -->
+            <!-- হাইলাইটেড, মোটা ও বোল্ড হেডলাইন/নোটিশ বার -->
             <div class="notice-bar">
-                <svg width="22" height="22" viewBox="0 0 64 64">
+                <svg width="24" height="24" viewBox="0 0 64 64" style="flex-shrink:0;">
                     <path d="M10 25h12l24-14v42L22 39H10a5 5 0 0 1-5-5v-4a5 5 0 0 1 5-5z" fill="#e60000"/>
-                    <path d="M46 11l7-3v48l-7-3z" fill="#ffcc00"/>
-                    <path d="M15 39l5 16h7l-5-16z" fill="#374151"/>
+                    <path d="M46 11l7-3v48l-7-3z" fill="#f59e0b"/>
+                    <path d="M15 39l5 16h7l-5-16z" fill="#1f2937"/>
                 </svg>
                 <marquee behavior="scroll" direction="left" scrollamount="4" id="marqueeText">
                     স্বাগতম! রিচার্জ, ক্যাশ ভিডিও, স্পিন, লটারি এবং আমাদের Shop থেকে প্রোডাক্ট বেচাকেনা করে আয় করুন। যেকোনো সমস্যায় সার্ভিসে যোগাযোগ করুন।
@@ -987,7 +1047,6 @@
                 <div class="section-title" data-lang="secTransactions">💳 লেনদেন ও সাপোর্ট</div>
             </div>
             <div class="grid-menu grid-4">
-                <!-- ডিপোজিট (বোল্ড) -->
                 <div class="card" onclick="window.location.href='deposit.html'">
                     <svg class="svg-icon" viewBox="0 0 64 64">
                         <rect x="4" y="13" width="48" height="40" rx="8" fill="#10b981"/>
@@ -1000,7 +1059,6 @@
                     <p data-lang="deposit">ডিপোজিট</p>
                 </div>
 
-                <!-- উইথড্র (বোল্ড) -->
                 <div class="card" onclick="handleSecureNav('withdraw.html')">
                     <svg class="svg-icon" viewBox="0 0 64 64">
                         <rect x="4" y="12" width="52" height="35" rx="6" fill="#16a34a"/>
@@ -1013,7 +1071,6 @@
                     <p data-lang="withdraw">উইথড্র</p>
                 </div>
 
-                <!-- সার্ভিস (বোল্ড) -->
                 <div class="card" onclick="window.location.href='support.html'">
                     <svg class="svg-icon" viewBox="0 0 64 64">
                         <circle cx="32" cy="32" r="29" fill="#dbeafe"/>
@@ -1028,7 +1085,6 @@
                     <p data-lang="service">সার্ভিস</p>
                 </div>
 
-                <!-- কাজের নিয়ম (বোল্ড) -->
                 <div class="card" onclick="showAction('rules')">
                     <svg class="svg-icon" viewBox="0 0 64 64">
                         <path d="M9 24h13l28-15v44L22 38H9a5 5 0 0 1-5-5v-4a5 5 0 0 1 5-5z" fill="#ef4444"/>
@@ -1097,7 +1153,6 @@
                 <span class="see-all" data-lang="seeAll" onclick="window.location.href='dashboard.html'">সব দেখুন</span>
             </div>
             <div class="grid-menu">
-                <!-- রিচার্জ (বড় ও বোল্ড) -->
                 <div class="card" onclick="showAction('recharge')">
                     <svg class="svg-icon" viewBox="0 0 64 64">
                         <circle cx="32" cy="32" r="29" fill="#dbeafe"/>
@@ -1110,7 +1165,6 @@
                     <p data-lang="recharge">রিচার্জ</p>
                 </div>
 
-                <!-- ক্যাশ ভিডিও (বড় ও বোল্ড) -->
                 <div class="card" onclick="handleSecureNav('dashboard.html')">
                     <svg class="svg-icon" viewBox="0 0 64 64">
                         <rect x="5" y="18" width="54" height="39" rx="6" fill="#1e293b"/>
@@ -1122,7 +1176,6 @@
                     <p data-lang="cashVideo">ক্যাশ ভিডিও</p>
                 </div>
 
-                <!-- ক্যাশ বিডি (বড় ও বোল্ড) -->
                 <div class="card" onclick="handleSecureNav('dashboard.html')">
                     <svg class="svg-icon" viewBox="0 0 64 64">
                         <rect x="4" y="10" width="56" height="44" rx="7" fill="#006a4e"/>
@@ -1141,7 +1194,6 @@
                 <span class="see-all" data-lang="seeAll" onclick="window.location.href='dashboard.html'">সব দেখুন</span>
             </div>
             <div class="grid-menu">
-                <!-- স্পিন করে টাকা (বড় ও বোল্ড) -->
                 <div class="card" onclick="showToast('Coming Soon! স্পিন অপশনটি শীঘ্রই আসছে।', 'info')">
                     <svg class="svg-icon" viewBox="0 0 64 64">
                         <circle cx="32" cy="34" r="28" fill="#1e3a8a"/>
@@ -1159,7 +1211,6 @@
                     <p data-lang="spinEarn">স্পিন করে টাকা</p>
                 </div>
 
-                <!-- লটারি (বড় ও বোল্ড) -->
                 <div class="card" onclick="window.location.href='lucky.html'">
                     <svg class="svg-icon" viewBox="0 0 64 64">
                         <circle cx="32" cy="32" r="29" fill="#fef08a"/>
@@ -1175,7 +1226,6 @@
                     <p data-lang="lottery">লটারি</p>
                 </div>
 
-                <!-- লিডারবোর্ড (বড় ও বোল্ড) -->
                 <div class="card" onclick="showAction('leaderboard')">
                     <svg class="svg-icon" viewBox="0 0 64 64">
                         <circle cx="32" cy="32" r="29" fill="#fef08a"/>
@@ -1197,7 +1247,6 @@
                 <div class="section-title" data-lang="secSalaryShop">🛍️ স্যালারি ও শপ</div>
             </div>
             <div class="grid-menu">
-                <!-- স্যালারি (বড় ও বোল্ড) -->
                 <div class="card" onclick="showAction('salary')">
                     <svg class="svg-icon" viewBox="0 0 64 64">
                         <circle cx="32" cy="32" r="29" fill="#dcfce7"/>
@@ -1209,7 +1258,6 @@
                     <p data-lang="salary">স্যালারি</p>
                 </div>
 
-                <!-- টেলিগ্রাম গ্রুপ জয়েন (বড় ও বোল্ড) -->
                 <div class="card" onclick="showAction('telegram')">
                     <svg class="svg-icon" viewBox="0 0 64 64">
                         <circle cx="32" cy="32" r="29" fill="#229ED9"/>
@@ -1218,7 +1266,6 @@
                     <p data-lang="telegram">টেলিগ্রাম গ্রুপ জয়েন</p>
                 </div>
 
-                <!-- Shop (বড় ও বোল্ড) -->
                 <div class="card" onclick="showAction('shop')">
                     <svg class="svg-icon" viewBox="0 0 64 64">
                         <circle cx="32" cy="32" r="29" fill="#ffedd5"/>
@@ -1235,7 +1282,7 @@
                 </div>
             </div>
 
-            <!-- ফুটার বটম নেভিগেশন মেনু বার (বড় ও বোল্ড আইকন) -->
+            <!-- ফুটার বটম নেভিগেশন মেনু বার -->
             <div class="bottom-nav">
                 <div class="nav-item active" onclick="setActiveNav(this, 'home')">
                     <svg class="nav-svg" viewBox="0 0 64 64">
@@ -1294,7 +1341,12 @@
                     <div class="sidebar-header">
                         <div class="avatar" style="width:52px; height:52px; font-size:22px; margin-bottom:10px;" id="sidebarAvatarInitial">U</div>
                         <h3 id="sidebarUserName">User</h3>
-                        <p style="font-size:13px; opacity:0.9;" id="sidebarUserUid">ID: ... | Taka Gor</p>
+                        <div class="uid-copy-row">
+                            <span style="font-size:13px; opacity:0.95;" id="sidebarUserUid">ID: ...</span>
+                            <button type="button" class="copy-uid-btn" onclick="copyUserUid()">
+                                <i class="fa-regular fa-copy"></i> <span data-lang="copyBtn">কপি</span>
+                            </button>
+                        </div>
                     </div>
                     <ul class="sidebar-menu">
                         <li onclick="window.location.href='profile.html'"><i class="fa-solid fa-user"></i> <span data-lang="sideProfile">আমার প্রোফাইল</span></li>
@@ -1309,7 +1361,7 @@
                     </ul>
                 </div>
 
-                <!-- মেনুর নিচে ভাষা পরিবর্তন (বাংলা <-> English) ও লগআউট -->
+                <!-- মেনুর নিচে ভাষা পরিবর্তন ও লগআউট -->
                 <div class="sidebar-footer">
                     <div class="lang-box">
                         <span class="lang-label"><i class="fa-solid fa-language"></i> <span data-lang="sideLangLabel">ভাষা</span></span>
@@ -1430,6 +1482,7 @@
 
         const translations = {
             bn: {
+                copyBtn: 'কপি',
                 balanceTap: 'ব্যালেন্স দেখুন',
                 marquee: 'স্বাগতম! রিচার্জ, ক্যাশ ভিডিও, স্পিন, লটারি এবং আমাদের Shop থেকে প্রোডাক্ট বেচাকেনা করে আয় করুন। যেকোনো সমস্যায় সার্ভিসে যোগাযোগ করুন।',
                 secTransactions: '💳 লেনদেন ও সাপোর্ট',
@@ -1476,6 +1529,7 @@
                 sideLogout: 'লগ আউট'
             },
             en: {
+                copyBtn: 'Copy',
                 balanceTap: 'Tap for Balance',
                 marquee: 'Welcome! Earn daily via Recharge, Cash Video, Spin, Lottery, and buying/selling products in our Shop. Contact Service for any help.',
                 secTransactions: '💳 Transactions & Support',
@@ -1565,6 +1619,39 @@
             }
         }
 
+        // UID কপি করার ফাংশন (Android WebView + Browser সাপোর্টেড)
+        function copyUserUid() {
+            const uid = currentUserDoc && currentUserDoc.uid ? String(currentUserDoc.uid) : '';
+            if (!uid) return;
+
+            const successMsg = currentLang === 'bn' ? `UID কপি হয়েছে: ${uid}` : `UID Copied: ${uid}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(uid).then(() => {
+                    showToast(successMsg, 'success');
+                }).catch(() => {
+                    fallbackCopyText(uid, successMsg);
+                });
+            } else {
+                fallbackCopyText(uid, successMsg);
+            }
+        }
+
+        function fallbackCopyText(text, successMsg) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg, 'success');
+            } catch (e) {
+                showToast('Copy failed!', 'error');
+            }
+            document.body.removeChild(tempInput);
+        }
+
         (function detectReferralFromUrl() {
             const urlParams = new URLSearchParams(window.location.search);
             const refFromUrl = urlParams.get('ref');
@@ -1613,11 +1700,11 @@
             currentBalanceBDT = parseFloat((balUSD * USD_TO_BDT).toFixed(2));
 
             document.getElementById('userGreeting').textContent = uName;
-            document.getElementById('headerSubUid').textContent = `ID: ${uUid} | Taka Gor`;
+            document.getElementById('headerSubUid').textContent = `ID: ${uUid}`;
             document.getElementById('avatarInitial').textContent = uName.charAt(0).toUpperCase();
 
             document.getElementById('sidebarUserName').textContent = uName;
-            document.getElementById('sidebarUserUid').textContent = `ID: ${uUid} | Taka Gor`;
+            document.getElementById('sidebarUserUid').textContent = `ID: ${uUid}`;
             document.getElementById('sidebarAvatarInitial').textContent = uName.charAt(0).toUpperCase();
 
             if (isBalanceVisible) {
@@ -2165,14 +2252,38 @@
             }
         });
 
+        // অ্যাপের মাঝখানে সার্কেল ঘুরিয়ে রিফ্রেশ করার সিস্টেম
         let touchStartY = 0, touchDiffY = 0;
-        const refreshIndicator = document.getElementById('pullRefreshIndicator');
-        window.addEventListener('touchstart', (e) => { if (window.scrollY === 0) touchStartY = e.touches[0].clientY; }, { passive: true });
-        window.addEventListener('touchmove', (e) => { if (window.scrollY === 0 && touchStartY > 0) { touchDiffY = e.touches[0].clientY - touchStartY; if (touchDiffY > 70) refreshIndicator.classList.add('visible'); } }, { passive: true });
+        const centerRefreshOverlay = document.getElementById('centerRefreshOverlay');
+
+        window.addEventListener('touchstart', (e) => {
+            if (window.scrollY <= 2) {
+                touchStartY = e.touches[0].clientY;
+            } else {
+                touchStartY = 0;
+            }
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+            if (window.scrollY <= 2 && touchStartY > 0) {
+                touchDiffY = e.touches[0].clientY - touchStartY;
+                if (touchDiffY > 55) {
+                    centerRefreshOverlay.classList.add('visible');
+                }
+            }
+        }, { passive: true });
+
         window.addEventListener('touchend', () => {
-            if (touchDiffY > 70) { refreshIndicator.classList.add('visible'); setTimeout(() => window.location.reload(), 600); }
-            else refreshIndicator.classList.remove('visible');
-            touchStartY = 0; touchDiffY = 0;
+            if (touchDiffY > 85) {
+                centerRefreshOverlay.classList.add('visible');
+                setTimeout(() => {
+                    window.location.reload();
+                }, 700);
+            } else {
+                centerRefreshOverlay.classList.remove('visible');
+            }
+            touchStartY = 0;
+            touchDiffY = 0;
         });
 
         renderReferMission();
