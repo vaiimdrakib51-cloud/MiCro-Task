@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -156,7 +155,7 @@
             justify-content: center;
         }
 
-        /* কোনো নেস্টেড overflow না রেখে ফ্রি স্ক্রলিং */
+        /* ড্যাশবোর্ডের দুই পাশে সরু লাল দাগ + স্মুথ স্ক্রলিং */
         .app-container {
             width: 100%;
             max-width: 430px;
@@ -167,9 +166,11 @@
             padding-bottom: calc(130px + env(safe-area-inset-bottom, 0px));
             overflow-x: clip;
             touch-action: pan-y;
+            border-left: 2.5px solid #e60000;
+            border-right: 2.5px solid #e60000;
         }
 
-        /* লাল হেডার কার্ড (সামান্য নিচে ও চ্যাপ্টা) */
+        /* লাল হেডার কার্ড */
         .header {
             background: linear-gradient(180deg, #ff0000 0%, #d40000 100%);
             color: white;
@@ -499,12 +500,12 @@
             white-space: nowrap;
         }
 
-        /* ৪ ধাপের রেফার বোনাস মিশন কার্ড */
+        /* ৭ দিনের দৈনিক রেফার বোনাস মিশন কার্ড */
         .refer-mission-card {
             margin: 2px 6px 6px 6px;
             background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
             border-radius: 12px;
-            padding: 8px 8px 9px 8px;
+            padding: 8px 6px 9px 6px;
             box-shadow: 0 2px 7px rgba(0, 106, 78, 0.12);
             border: 1.5px solid #bbf7d0;
             touch-action: pan-y;
@@ -513,15 +514,31 @@
         .refer-header {
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            padding: 0 4px;
+        }
+
+        .refer-title-wrap {
+            display: flex;
+            align-items: center;
             gap: 6px;
-            margin-bottom: 5px;
-            padding-left: 2px;
         }
 
         .refer-title {
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 700;
             color: #065f46;
+        }
+
+        .refer-rule-tag {
+            font-size: 10px;
+            font-weight: 700;
+            color: #b45309;
+            background: #fef3c7;
+            padding: 1px 7px;
+            border-radius: 10px;
+            border: 1px solid #fde68a;
         }
 
         .stepper-wrapper {
@@ -531,10 +548,10 @@
 
         .stepper-line-bg {
             position: absolute;
-            top: 37px;
+            top: 31px;
             left: 0;
             width: 100%;
-            height: 5px;
+            height: 4px;
             background-color: #e5e7eb;
             border-radius: 4px;
             z-index: 1;
@@ -542,10 +559,10 @@
 
         .stepper-line-yellow {
             position: absolute;
-            top: 37px;
+            top: 31px;
             left: 0;
             width: 0%;
-            height: 5px;
+            height: 4px;
             background: linear-gradient(90deg, #f59e0b, #facc15);
             border-radius: 4px;
             z-index: 2;
@@ -554,19 +571,20 @@
 
         .stepper-line-green {
             position: absolute;
-            top: 37px;
+            top: 31px;
             left: 0;
             width: 0%;
-            height: 5px;
+            height: 4px;
             background: linear-gradient(90deg, #16a34a, #22c55e);
             border-radius: 4px;
             z-index: 3;
             transition: width 0.35s ease;
         }
 
+        /* ৭ কলাম গ্রিড */
         .stepper-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(7, 1fr);
             position: relative;
             z-index: 4;
         }
@@ -581,40 +599,47 @@
         }
 
         .step-reward {
-            font-size: 10.5px;
+            font-size: 9.5px;
             font-weight: 700;
             color: #4b5563;
             background: #ffffff;
-            border: 1.5px solid #d1d5db;
-            padding: 0px 7px;
-            height: 17px;
-            line-height: 14px;
-            border-radius: 10px;
+            border: 1px solid #d1d5db;
+            padding: 0px 4px;
+            height: 15px;
+            line-height: 13px;
+            border-radius: 8px;
             margin-bottom: 4px;
+            white-space: nowrap;
             transition: all 0.2s;
         }
 
         .step-circle {
-            width: 32px;
-            height: 32px;
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
             background: linear-gradient(145deg, #f9fafb, #e5e7eb);
-            border: 2.5px solid #cbd5e1;
+            border: 2px solid #cbd5e1;
             color: #475569;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 13px;
+            font-size: 10.5px;
             font-weight: 800;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
             transition: all 0.25s ease;
+        }
+
+        .step-item.active-day .step-circle {
+            border-color: #ef4444;
+            color: #dc2626;
+            background: #fff1f2;
         }
 
         .step-item.ready .step-circle {
             background: linear-gradient(135deg, #f59e0b, #fbbf24);
             border-color: #fef08a;
             color: #ffffff;
-            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28), 0 3px 6px rgba(245, 158, 11, 0.35);
+            box-shadow: 0 0 0 2.5px rgba(245, 158, 11, 0.3), 0 2px 5px rgba(245, 158, 11, 0.35);
             animation: pulseGlow 1.5s infinite;
         }
 
@@ -628,7 +653,7 @@
             background: linear-gradient(135deg, #16a34a, #22c55e);
             border-color: #bbf7d0;
             color: #ffffff;
-            box-shadow: 0 2px 6px rgba(22, 163, 74, 0.35);
+            box-shadow: 0 2px 5px rgba(22, 163, 74, 0.35);
         }
 
         .step-item.completed .step-reward {
@@ -639,28 +664,31 @@
 
         @keyframes pulseGlow {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.08); }
+            50% { transform: scale(1.1); }
         }
 
         .step-req {
-            font-size: 10.5px;
+            font-size: 8.8px;
             font-weight: 700;
             color: #1f2937;
-            margin-top: 2px;
-            line-height: 1.15;
+            margin-top: 3px;
+            line-height: 1.1;
+            white-space: nowrap;
         }
 
         .step-status {
-            font-size: 9.5px;
+            font-size: 8.5px;
             font-weight: 700;
             color: #9ca3af;
             line-height: 1.1;
+            white-space: nowrap;
         }
 
+        .step-item.active-day .step-status { color: #dc2626; }
         .step-item.ready .step-status { color: #d97706; }
         .step-item.completed .step-status { color: #16a34a; }
 
-        /* ফুটার বটম নেভিগেশন বার */
+        /* ফুটার বটম নেভিগেশন বার (দুই সাইডে লাল দাগ সহ) */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -672,6 +700,8 @@
             padding: 7px 6px calc(16px + env(safe-area-inset-bottom, 0px)) 6px;
             box-shadow: 0 -3px 14px rgba(0,0,0,0.12);
             border-top: 1.5px solid #e5e7eb;
+            border-left: 2.5px solid #e60000;
+            border-right: 2.5px solid #e60000;
             border-top-left-radius: 18px;
             border-top-right-radius: 18px;
             z-index: 100;
@@ -1126,17 +1156,20 @@
                 </div>
             </div>
 
-            <!-- ৪ ধাপের রেফার বোনাস মিশন -->
+            <!-- ৭ দিনের দৈনিক রেফার বোনাস মিশন -->
             <div class="refer-mission-card">
                 <div class="refer-header">
-                    <svg width="24" height="24" viewBox="0 0 64 64">
-                        <circle cx="32" cy="32" r="29" fill="#fef08a"/>
-                        <rect x="12" y="27" width="40" height="27" rx="4" fill="#ef4444"/>
-                        <rect x="9" y="20" width="46" height="9" rx="2" fill="#dc2626"/>
-                        <rect x="28" y="20" width="8" height="34" fill="#fbbf24"/>
-                        <path d="M32 20c-6-9-15-8-12-1 1 3 12 1 12 1zm0 0c6-9 15-8 12-1-1 3-12 1-12 1z" fill="#fbbf24"/>
-                    </svg>
-                    <div class="refer-title" data-lang="referTitle">রেফার বোনাস মিশন</div>
+                    <div class="refer-title-wrap">
+                        <svg width="22" height="22" viewBox="0 0 64 64">
+                            <circle cx="32" cy="32" r="29" fill="#fef08a"/>
+                            <rect x="12" y="27" width="40" height="27" rx="4" fill="#ef4444"/>
+                            <rect x="9" y="20" width="46" height="9" rx="2" fill="#dc2626"/>
+                            <rect x="28" y="20" width="8" height="34" fill="#fbbf24"/>
+                            <path d="M32 20c-6-9-15-8-12-1 1 3 12 1 12 1zm0 0c6-9 15-8 12-1-1 3-12 1-12 1z" fill="#fbbf24"/>
+                        </svg>
+                        <div class="refer-title" data-lang="referTitle">দৈনিক রেফার বোনাস (৭ দিন)</div>
+                    </div>
+                    <span class="refer-rule-tag" data-lang="referRuleTag">১ দিন মিস = রিসেট</span>
                 </div>
 
                 <div class="stepper-wrapper">
@@ -1145,32 +1178,60 @@
                     <div class="stepper-line-green" id="referGreenLine"></div>
 
                     <div class="stepper-grid">
+                        <!-- ১ম দিন: ৫ রেফার = ৫০ টাকা -->
                         <div class="step-item" id="step-0" onclick="claimReferStep(0)">
-                            <span class="step-reward" data-lang="reward1">৳১০০</span>
+                            <span class="step-reward" data-lang="reward1">৳৫০</span>
                             <div class="step-circle" id="circle-0"></div>
                             <span class="step-req" data-lang="step1Req">৫ রেফার</span>
-                            <span class="step-status" id="status-0">লক</span>
+                            <span class="step-status" id="status-0">০/৫</span>
                         </div>
 
+                        <!-- ২য় দিন: ১০ রেফার = ১০০ টাকা -->
                         <div class="step-item" id="step-1" onclick="claimReferStep(1)">
-                            <span class="step-reward" data-lang="reward2">৳২০০</span>
+                            <span class="step-reward" data-lang="reward2">৳১০০</span>
                             <div class="step-circle" id="circle-1"></div>
                             <span class="step-req" data-lang="step2Req">১০ রেফার</span>
                             <span class="step-status" id="status-1">লক</span>
                         </div>
 
+                        <!-- ৩য় দিন: ১৫ রেফার = ১৫০ টাকা -->
                         <div class="step-item" id="step-2" onclick="claimReferStep(2)">
-                            <span class="step-reward" data-lang="reward3">৳৩০০</span>
+                            <span class="step-reward" data-lang="reward3">৳১৫০</span>
                             <div class="step-circle" id="circle-2"></div>
                             <span class="step-req" data-lang="step3Req">১৫ রেফার</span>
                             <span class="step-status" id="status-2">লক</span>
                         </div>
 
+                        <!-- ৪র্থ দিন: ২০ রেফার = ২০০ টাকা -->
                         <div class="step-item" id="step-3" onclick="claimReferStep(3)">
-                            <span class="step-reward" data-lang="reward4">৳৪০০</span>
+                            <span class="step-reward" data-lang="reward4">৳২০০</span>
                             <div class="step-circle" id="circle-3"></div>
                             <span class="step-req" data-lang="step4Req">২০ রেফার</span>
                             <span class="step-status" id="status-3">লক</span>
+                        </div>
+
+                        <!-- ৫ম দিন: ২৫ রেফার = ২৫০ টাকা -->
+                        <div class="step-item" id="step-4" onclick="claimReferStep(4)">
+                            <span class="step-reward" data-lang="reward5">৳২৫০</span>
+                            <div class="step-circle" id="circle-4"></div>
+                            <span class="step-req" data-lang="step5Req">২৫ রেফার</span>
+                            <span class="step-status" id="status-4">লক</span>
+                        </div>
+
+                        <!-- ৬ষ্ঠ দিন: ৩০ রেফার = ৩০০ টাকা -->
+                        <div class="step-item" id="step-5" onclick="claimReferStep(5)">
+                            <span class="step-reward" data-lang="reward6">৳৩০০</span>
+                            <div class="step-circle" id="circle-5"></div>
+                            <span class="step-req" data-lang="step6Req">৩০ রেফার</span>
+                            <span class="step-status" id="status-5">লক</span>
+                        </div>
+
+                        <!-- ৭ম দিন: ৩৫ রেফার = ৩৫০ টাকা -->
+                        <div class="step-item" id="step-6" onclick="claimReferStep(6)">
+                            <span class="step-reward" data-lang="reward7">৳৩৫০</span>
+                            <div class="step-circle" id="circle-6"></div>
+                            <span class="step-req" data-lang="step7Req">৩৫ রেফার</span>
+                            <span class="step-status" id="status-6">লক</span>
                         </div>
                     </div>
                 </div>
@@ -1271,7 +1332,7 @@
                 </div>
             </div>
 
-            <!-- ৪. স্যালারি, টেলিগ্রাম গ্রুপ জয়েন ও Shop (স্ক্রল করে দেখা যাবে) -->
+            <!-- ৪. স্যালারি, টেলিগ্রাম গ্রুপ জয়েন ও Shop -->
             <div class="section-header">
                 <div class="section-title" data-lang="secSalaryShop">🛍️ স্যালারি ও শপ</div>
             </div>
@@ -1484,17 +1545,22 @@
         let isBalanceVisible = false;
         let balanceTimer;
 
-        let currentRefers = 0;
+        // ৭ দিনের দৈনিক রেফার বোনাস (১ম দিন ৫->৫০৳, ২য় দিন ১০->১০০৳ ... ৭ম দিন ৩৫->৩৫০৳)
+        let todayRefers = 0;
         const referMilestones = [
-            { req: 5, reward: 100 },
-            { req: 10, reward: 200 },
-            { req: 15, reward: 300 },
-            { req: 20, reward: 400 }
+            { day: 1, req: 5, reward: 50 },
+            { day: 2, req: 10, reward: 100 },
+            { day: 3, req: 15, reward: 150 },
+            { day: 4, req: 20, reward: 200 },
+            { day: 5, req: 25, reward: 250 },
+            { day: 6, req: 30, reward: 300 },
+            { day: 7, req: 35, reward: 350 }
         ];
-        let claimedSteps = [false, false, false, false];
+        let streakSteps = [false, false, false, false, false, false, false];
+        let lastStreakDate = null;
 
         const giftSvg = `
-            <svg width="18" height="18" viewBox="0 0 64 64">
+            <svg width="15" height="15" viewBox="0 0 64 64">
                 <rect x="14" y="28" width="36" height="24" rx="3" fill="#ffffff"/>
                 <rect x="11" y="21" width="42" height="8" rx="2" fill="#fef08a"/>
                 <rect x="29" y="21" width="6" height="31" fill="#ef4444"/>
@@ -1503,8 +1569,8 @@
         `;
 
         const checkSvg = `
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
-                <path d="M5 13l4 4L19 7" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <path d="M5 13l4 4L19 7" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
         `;
 
@@ -1518,15 +1584,22 @@
                 withdraw: 'উইথড্র',
                 service: 'সার্ভিস',
                 rules: 'কাজের নিয়ম',
-                referTitle: 'রেফার বোনাস মিশন',
-                reward1: '৳১০০',
-                reward2: '৳২০০',
-                reward3: '৳৩০০',
-                reward4: '৳৪০০',
+                referTitle: 'দৈনিক রেফার বোনাস (৭ দিন)',
+                referRuleTag: '১ দিন মিস = রিসেট',
+                reward1: '৳৫০',
+                reward2: '৳১০০',
+                reward3: '৳১৫০',
+                reward4: '৳২০০',
+                reward5: '৳২৫০',
+                reward6: '৳৩০০',
+                reward7: '৳৩৫০',
                 step1Req: '৫ রেফার',
                 step2Req: '১০ রেফার',
                 step3Req: '১৫ রেফার',
                 step4Req: '২০ রেফার',
+                step5Req: '২৫ রেফার',
+                step6Req: '৩০ রেফার',
+                step7Req: '৩৫ রেফার',
                 secRechargeVideo: '📱 রিচার্জ ও ভিডিও',
                 seeAll: 'সব দেখুন',
                 recharge: 'রিচার্জ',
@@ -1565,15 +1638,22 @@
                 withdraw: 'Withdraw',
                 service: 'Service',
                 rules: 'Work Rules',
-                referTitle: 'Refer Bonus Mission',
-                reward1: '৳100',
-                reward2: '৳200',
-                reward3: '৳300',
-                reward4: '৳400',
-                step1Req: '5 Refers',
-                step2Req: '10 Refers',
-                step3Req: '15 Refers',
-                step4Req: '20 Refers',
+                referTitle: 'Daily Refer Bonus (7 Days)',
+                referRuleTag: 'Miss 1 day = Reset',
+                reward1: '৳50',
+                reward2: '৳100',
+                reward3: '৳150',
+                reward4: '৳200',
+                reward5: '৳250',
+                reward6: '৳300',
+                reward7: '৳350',
+                step1Req: '5 Ref',
+                step2Req: '10 Ref',
+                step3Req: '15 Ref',
+                step4Req: '20 Ref',
+                step5Req: '25 Ref',
+                step6Req: '30 Ref',
+                step7Req: '35 Ref',
                 secRechargeVideo: '📱 Recharge & Video',
                 seeAll: 'See All',
                 recharge: 'Recharge',
@@ -1694,6 +1774,12 @@
             return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
         }
 
+        function getYesterdayString() {
+            const d = new Date();
+            d.setDate(d.getDate() - 1);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
         function isDateToday(dateVal) {
             if (!dateVal) return false;
             const now = new Date();
@@ -1719,7 +1805,49 @@
             return name.length <= 2 ? name + "***" : name.slice(0, 2) + "****";
         }
 
-        function updateDashboardUserUI() {
+        // ৭ দিনের স্ট্রিক রিসেট চেক (১ দিন মিস করলে অথবা ৭ দিন শেষ হলে আবার ১ম দিন থেকে শুরু হবে)
+        function evaluateStreakState(userUid) {
+            if (!currentUserDoc) return;
+            const todayStr = getTodayString();
+            const yesterdayStr = getYesterdayString();
+
+            let steps = Array.isArray(currentUserDoc.referStreakDays) && currentUserDoc.referStreakDays.length === 7
+                ? [...currentUserDoc.referStreakDays]
+                : [false, false, false, false, false, false, false];
+            let lastDate = currentUserDoc.lastReferStreakDate || null;
+
+            const doneCount = steps.filter(Boolean).length;
+            let needsReset = false;
+
+            if (doneCount > 0) {
+                // ১. আগের দিন বা আজ ক্লেইম না হয়ে থাকলে (অর্থাৎ ১ দিন টার্গেট মিস করলে) রিসেট হবে
+                if (lastDate !== todayStr && lastDate !== yesterdayStr) {
+                    needsReset = true;
+                }
+                // ২. ৭ দিন কমপ্লিট হয়ে গেলে নতুন দিনে আবার শুরু থেকে (১ম দিন) শুরু হবে
+                else if (doneCount === 7 && lastDate === yesterdayStr) {
+                    needsReset = true;
+                }
+            }
+
+            if (needsReset) {
+                steps = [false, false, false, false, false, false, false];
+                lastDate = null;
+                currentUserDoc.referStreakDays = steps;
+                currentUserDoc.lastReferStreakDate = null;
+                if (userUid) {
+                    db.collection("users").doc(userUid).update({
+                        referStreakDays: steps,
+                        lastReferStreakDate: null
+                    }).catch(() => {});
+                }
+            }
+
+            streakSteps = steps;
+            lastStreakDate = lastDate;
+        }
+
+        function updateDashboardUserUI(userUid) {
             if (!currentUserDoc) return;
             const uName = currentUserDoc.name || 'User';
             const uUid = currentUserDoc.uid || '---';
@@ -1738,9 +1866,7 @@
                 document.getElementById('balanceText').textContent = `৳ ${currentBalanceBDT.toFixed(2)}`;
             }
 
-            if (Array.isArray(currentUserDoc.claimedReferSteps) && currentUserDoc.claimedReferSteps.length === 4) {
-                claimedSteps = currentUserDoc.claimedReferSteps;
-            }
+            evaluateStreakState(userUid);
             renderReferMission();
         }
 
@@ -1762,7 +1888,7 @@
                 }
                 document.getElementById('authScreen').style.display = 'none';
                 document.getElementById('mainWallet').style.display = 'flex';
-                updateDashboardUserUI();
+                updateDashboardUserUI(null);
                 updateVerificationUI();
             }
         })();
@@ -1838,6 +1964,7 @@
             reader.readAsDataURL(file);
         });
 
+        // শুধুমাত্র আজকের (একদিনের) রেফার সংখ্যা গণনা করা
         function listenToReferralCount(my6DigitUid) {
             if (referCountUnsub) { referCountUnsub(); referCountUnsub = null; }
             if (!my6DigitUid) return;
@@ -1845,77 +1972,104 @@
             referCountUnsub = db.collection("users")
                 .where("referredBy", "==", String(my6DigitUid).trim())
                 .onSnapshot(snap => {
-                    currentRefers = snap.size;
+                    let countToday = 0;
+                    snap.forEach(doc => {
+                        const d = doc.data();
+                        if (isDateToday(d.joinDate) || isDateToday(d.createdAt)) {
+                            countToday++;
+                        }
+                    });
+                    todayRefers = countToday;
                     renderReferMission();
                 }, err => console.log("Refer count listener error:", err));
         }
 
+        // ৭ দিনের দৈনিক রেফার বোনাস রেন্ডার
         function renderReferMission() {
-            let claimedCount = 0;
+            const todayStr = getTodayString();
+            const claimedToday = (lastStreakDate === todayStr);
+            const doneCount = streakSteps.filter(Boolean).length;
+            const activeDayIdx = (!claimedToday && doneCount < 7) ? doneCount : -1;
+
             let readyIndex = -1;
 
             referMilestones.forEach((m, idx) => {
                 const itemEl = document.getElementById(`step-${idx}`);
                 const circleEl = document.getElementById(`circle-${idx}`);
                 const statusEl = document.getElementById(`status-${idx}`);
-                const prevClaimed = idx === 0 ? true : claimedSteps[idx - 1];
 
-                itemEl.classList.remove('completed', 'ready');
+                itemEl.classList.remove('completed', 'ready', 'active-day');
 
-                if (claimedSteps[idx]) {
-                    claimedCount++;
+                if (streakSteps[idx]) {
                     itemEl.classList.add('completed');
                     circleEl.innerHTML = checkSvg;
                     statusEl.innerText = currentLang === 'bn' ? 'সম্পন্ন' : 'Done';
-                } else if (prevClaimed && currentRefers >= m.req) {
-                    readyIndex = idx;
-                    itemEl.classList.add('ready');
-                    circleEl.innerHTML = giftSvg;
-                    statusEl.innerText = currentLang === 'bn' ? 'সংগ্রহ' : 'Claim';
+                } else if (idx === activeDayIdx) {
+                    if (todayRefers >= m.req) {
+                        readyIndex = idx;
+                        itemEl.classList.add('ready');
+                        circleEl.innerHTML = giftSvg;
+                        statusEl.innerText = currentLang === 'bn' ? 'সংগ্রহ' : 'Claim';
+                    } else {
+                        itemEl.classList.add('active-day');
+                        circleEl.innerText = formatNum(idx + 1);
+                        statusEl.innerText = `${formatNum(todayRefers)}/${formatNum(m.req)}`;
+                    }
                 } else {
                     circleEl.innerText = formatNum(idx + 1);
-                    statusEl.innerText = currentLang === 'bn' ? 'লক' : 'Locked';
+                    statusEl.innerText = currentLang === 'bn' ? 'লক' : 'Lock';
                 }
             });
 
-            const fillWidths = ['0%', '25%', '50%', '75%', '100%'];
-            document.getElementById('referGreenLine').style.width = fillWidths[claimedCount];
+            const greenPct = (doneCount / 7) * 100;
+            const yellowCount = (readyIndex !== -1) ? (readyIndex + 1) : doneCount;
+            const yellowPct = (yellowCount / 7) * 100;
 
-            const yellowStepCount = (readyIndex !== -1) ? (readyIndex + 1) : claimedCount;
-            document.getElementById('referYellowLine').style.width = fillWidths[yellowStepCount];
+            document.getElementById('referGreenLine').style.width = `${greenPct}%`;
+            document.getElementById('referYellowLine').style.width = `${yellowPct}%`;
         }
 
         function claimReferStep(idx) {
             const user = auth.currentUser;
             if (!user) return;
 
+            const todayStr = getTodayString();
+            const doneCount = streakSteps.filter(Boolean).length;
             const m = referMilestones[idx];
-            const prevClaimed = idx === 0 ? true : claimedSteps[idx - 1];
 
-            if (claimedSteps[idx]) {
-                showToast(currentLang === 'bn' ? 'এই ধাপটি ইতিমধ্যে সম্পন্ন হয়েছে ✓' : 'Step already completed ✓', 'info');
+            if (streakSteps[idx]) {
+                showToast(currentLang === 'bn' ? 'এই দিনের বোনাস ইতিমধ্যে নেওয়া হয়েছে ✓' : 'Day bonus already claimed ✓', 'info');
                 return;
             }
-            if (!prevClaimed) {
-                showToast(currentLang === 'bn' ? 'প্রথমে আগের ধাপটি সম্পন্ন করুন!' : 'Complete the previous step first!', 'error');
+            if (lastStreakDate === todayStr) {
+                showToast(currentLang === 'bn' ? 'আজকের বোনাস নেওয়া হয়েছে! পরবর্তী ধাপ আগামীকাল।' : 'Today’s bonus claimed! Next day unlocks tomorrow.', 'info');
                 return;
             }
-            if (currentRefers < m.req) {
-                showToast(currentLang === 'bn' ? `এই ধাপের জন্য ${formatNum(m.req)}টি রেফার প্রয়োজন! (আপনার: ${formatNum(currentRefers)})` : `${m.req} refers needed! (Current: ${currentRefers})`, 'error');
+            if (idx !== doneCount) {
+                showToast(currentLang === 'bn' ? `আজ আপনার ${formatNum(doneCount + 1)}তম দিনের টার্গেট পূরণ করুন!` : `Complete Day ${doneCount + 1} target today first!`, 'error');
+                return;
+            }
+            if (todayRefers < m.req) {
+                showToast(currentLang === 'bn'
+                    ? `${formatNum(m.day)}ম দিনের বোনাস পেতে আজ ${formatNum(m.req)}টি রেফার করুন! (আজ: ${formatNum(todayRefers)})`
+                    : `Make ${m.req} refers today for Day ${m.day}! (Today: ${todayRefers})`, 'error');
                 return;
             }
 
             const rewardUSD = parseFloat((m.reward / USD_TO_BDT).toFixed(4));
-            const todayStr = getTodayString();
             const userRef = db.collection("users").doc(user.uid);
 
             db.runTransaction(async (transaction) => {
                 const snap = await transaction.get(userRef);
                 if (!snap.exists) throw new Error("User not found");
                 const uData = snap.data();
-                const steps = Array.isArray(uData.claimedReferSteps) && uData.claimedReferSteps.length === 4
-                    ? [...uData.claimedReferSteps] : [false, false, false, false];
+
+                let steps = Array.isArray(uData.referStreakDays) && uData.referStreakDays.length === 7
+                    ? [...uData.referStreakDays]
+                    : [false, false, false, false, false, false, false];
+                if (uData.lastReferStreakDate === todayStr) throw new Error("Already claimed today!");
                 if (steps[idx]) throw new Error("Already claimed!");
+
                 steps[idx] = true;
 
                 const isToday = isDateToday(uData.lastEarnDate);
@@ -1928,26 +2082,35 @@
                     totalEarnUSD: newTotalUSD,
                     todayEarnUSD: newTodayUSD,
                     lastEarnDate: todayStr,
-                    claimedReferSteps: steps
+                    referStreakDays: steps,
+                    lastReferStreakDate: todayStr
                 });
                 return { steps, newBalUSD };
             }).then(res => {
-                claimedSteps = res.steps;
+                streakSteps = res.steps;
+                lastStreakDate = todayStr;
                 if (currentUserDoc) {
                     currentUserDoc.balanceUSD = res.newBalUSD;
-                    currentUserDoc.claimedReferSteps = res.steps;
+                    currentUserDoc.referStreakDays = res.steps;
+                    currentUserDoc.lastReferStreakDate = todayStr;
                 }
                 db.collection("task_history").add({
                     uid: user.uid,
                     amountUSD: rewardUSD,
                     amountBDT: m.reward,
-                    taskType: "refer_mission",
-                    title: `Refer Mission (${m.req} Refers)`,
+                    taskType: "daily_refer_streak",
+                    title: `Day ${m.day} Refer Bonus (${m.req} Refers)`,
                     date: todayStr,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
-                updateDashboardUserUI();
-                showToast(currentLang === 'bn' ? `অভিনন্দন! ৳${formatNum(m.reward)} বোনাস যোগ হয়েছে ✓` : `Congrats! ৳${m.reward} bonus added ✓`, 'success');
+                updateDashboardUserUI(user.uid);
+                const msgBn = (idx === 6)
+                    ? `অভিনন্দন! ৭ দিনের মিশন সম্পন্ন ও ৳৩৫০ যোগ হয়েছে ✓ আগামীকাল আবার ১ম দিন থেকে শুরু হবে!`
+                    : `অভিনন্দন! ${formatNum(m.day)}ম দিনের ৳${formatNum(m.reward)} বোনাস যোগ হয়েছে ✓`;
+                const msgEn = (idx === 6)
+                    ? `Congrats! 7-Day Streak completed & ৳350 added ✓ Restarts Day 1 tomorrow!`
+                    : `Congrats! Day ${m.day} bonus ৳${m.reward} added ✓`;
+                showToast(currentLang === 'bn' ? msgBn : msgEn, 'success');
             }).catch(err => {
                 showToast(err.message || "Claim failed!", "error");
             });
@@ -2001,7 +2164,7 @@
                 localStorage.setItem('microtask_cached_user', JSON.stringify(cached));
 
                 updateVerificationUI();
-                updateDashboardUserUI();
+                updateDashboardUserUI(user.uid);
                 closeVerifyModal();
                 showToast("Account Verified! ৳50 ($0.42) deducted.", "success");
 
@@ -2088,8 +2251,10 @@
                     const userPayload = {
                         name, email, password, uid: randomUID,
                         balanceUSD: 0.00, todayEarnUSD: 0.00, totalEarnUSD: 0.00,
-                        lastEarnDate: todayStr, isVerified: false, isBlocked: false,
-                        claimedReferSteps: [false, false, false, false],
+                        lastEarnDate: todayStr, joinDate: todayStr,
+                        isVerified: false, isBlocked: false,
+                        referStreakDays: [false, false, false, false, false, false, false],
+                        lastReferStreakDate: null,
                         referredBy: referCode || null,
                         createdAt: firebase.firestore.FieldValue.serverTimestamp()
                     };
@@ -2264,7 +2429,7 @@
                         document.getElementById('authScreen').style.display = 'none';
                         document.getElementById('mainWallet').style.display = 'flex';
 
-                        updateDashboardUserUI();
+                        updateDashboardUserUI(user.uid);
                         updateVerificationUI();
                         initNotificationBadge();
                         listenToReferralCount(currentUserDoc.uid);
@@ -2279,7 +2444,7 @@
             }
         });
 
-        // অ্যাপের মাঝখানে সার্কেল ঘুরিয়ে রিফ্রেশ করার সিস্টেম (স্ক্রলে কোনো বাধা না দিয়ে)
+        // অ্যাপের মাঝখানে সার্কেল ঘুরিয়ে রিফ্রেশ করার সিস্টেম
         let touchStartY = 0, touchDiffY = 0;
         const centerRefreshOverlay = document.getElementById('centerRefreshOverlay');
 
